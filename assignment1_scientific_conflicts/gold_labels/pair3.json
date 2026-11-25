@@ -1,0 +1,21 @@
+{
+  "pair_id": "asadi-pair3",
+  "domain": "software engineering / developer productivity / generative AI",
+  "paper_a": {
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": "Joel Becker, Nate Rush, Beth Barnes, and David Rein",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2507.09089"
+  },
+  "paper_b": {
+    "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+    "authors": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz",
+    "year": 2025,
+    "doi_or_url": "https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf"
+  },
+  "conflicting_claim": "Does generative-AI coding assistance make software developers more productive in real work, or can it slow task completion?",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Abstract (p. 1) and Results: Becker et al. conduct a randomized controlled trial with 16 experienced open-source developers completing 246 tasks in mature repositories. Allowing early-2025 AI tools increases task-completion time by 19% in the reported experiment.",
+  "evidence_b": "Abstract (p. 1) and Introduction: Cui et al. report three randomized field experiments at Microsoft, Accenture, and an anonymous Fortune 100 company, covering 4,867 software developers. Their combined preferred estimate is a 26.08% increase in completed tasks (SE 10.3%) for developers using an AI coding assistant.",
+  "explanation": "Becker et al. find that AI assistance increased completion time by 19% in a small randomized study of experienced open-source developers. Cui et al. report a 26.08% increase in completed tasks across three company field experiments involving 4,867 developers. The findings point in different productivity directions, but the studies differ in participants, tools, work settings, and outcome measures (time per predefined task versus weekly task output), so the disagreement is methodological rather than a like-for-like estimate."
+}

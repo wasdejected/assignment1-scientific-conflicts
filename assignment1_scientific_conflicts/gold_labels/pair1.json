@@ -1,0 +1,21 @@
+{
+  "pair_id": "asadi-pair1",
+  "domain": "computer science / video-game security / anti-cheat",
+  "paper_a": {
+    "title": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games",
+    "authors": "Mille Mei Zhen Loo, Gert Luzkov, and Paolo Burelli",
+    "year": 2025,
+    "doi_or_url": "https://doi.org/10.1109/CoG64752.2025.11114092"
+  },
+  "paper_b": {
+    "title": "Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games",
+    "authors": "Jiayi Zhang, Chenxin Sun, Yue Gu, Qingyu Zhang, Jiayi Lin, Xiaojiang Du, and Chenxiong Qian",
+    "year": 2026,
+    "doi_or_url": "https://doi.org/10.1109/TIFS.2025.3635024"
+  },
+  "conflicting_claim": "How should the reported effectiveness of gameplay-based machine-learning anti-cheat systems be compared across CS2 and CS:GO?",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Abstract (p. 1) and Results (pp. 3-4): AntiCheatPT is a transformer-based CS2 cheat detector trained/evaluated on 795 labelled matches and 90,707 context windows. On an unaugmented test set it reports 89.17% accuracy and 93.36% ROC AUC. The authors emphasize the public dataset and reproducibility.",
+  "evidence_b": "Abstract and Section I (pp. 1-2): HAWK is a server-side CS:GO framework using multi-view player-behaviour features and several learning subsystems. Its real-world data include 2,979 aimbots, 2,971 wallhacks, and 56,041 players; the paper reports up to 84% recall and 80% accuracy for the described cheat-detection tasks, with high recall and similar false-positive rate relative to the in-use anti-cheat.",
+  "explanation": "AntiCheatPT evaluates a transformer-based detector on Counter-Strike 2 and reports 89.17% accuracy and 93.36% ROC AUC on its test set. HAWK evaluates a server-side multi-view framework on Counter-Strike: Global Offensive using a different real-world dataset and a different set of reported metrics. The results therefore cannot be treated as a direct head-to-head contradiction; the main difference is methodological and contextual, including the game, data, architecture, and evaluation protocol."
+}
