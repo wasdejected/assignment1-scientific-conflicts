@@ -98,12 +98,13 @@ def validate_project_files() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             raise ValueError(f"{short}: domain, research_question, and pair_review_note are required")
         for paper_key in ("paper_a", "paper_b"):
             paper = pair.get(paper_key, {})
-            for field in ("title", "authors", "year", "doi_or_url", "abstract_summary", "local_pdf"):
+            for field in ("title", "authors", "year", "doi_or_url", "abstract_text", "full_text_pdf"):
                 if not paper.get(field):
                     raise ValueError(f"{short}/{paper_key}: missing required field {field!r}")
-            pdf_path = (ROOT / paper["local_pdf"]).resolve()
-            if ROOT.resolve() not in pdf_path.parents or not pdf_path.is_file() or pdf_path.stat().st_size == 0:
-                raise ValueError(f"{short}/{paper_key}: local PDF is missing or invalid: {paper['local_pdf']}")
+            if not isinstance(paper["abstract_text"], str) or len(paper["abstract_text"].split()) < 50:
+                raise ValueError(f"{short}/{paper_key}: abstract_text is missing or unexpectedly short")
+            if not isinstance(paper["full_text_pdf"], str) or not paper["full_text_pdf"].startswith("https://"):
+                raise ValueError(f"{short}/{paper_key}: full_text_pdf must be a public HTTPS PDF URL")
         gold = load_json(ROOT / "gold_labels" / f"{short}.json")
         if not isinstance(gold, dict) or set(gold) != EXPECTED_GOLD_KEYS:
             raise ValueError(f"gold_labels/{short}.json must contain exactly {sorted(EXPECTED_GOLD_KEYS)}")
@@ -131,8 +132,8 @@ def validate_cached() -> None:
 
 def render(template: str, a: dict[str, Any], b: dict[str, Any]) -> str:
     return template.format(
-        paper_a_title=a["title"], paper_a_text=a["abstract_summary"],
-        paper_b_title=b["title"], paper_b_text=b["abstract_summary"],
+        paper_a_title=a["title"], paper_a_text=a["abstract_text"],
+        paper_b_title=b["title"], paper_b_text=b["abstract_text"],
     )
 
 

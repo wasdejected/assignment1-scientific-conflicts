@@ -1,0 +1,72 @@
+{
+  "input_policy": "The exact abstracts transcribed from the openly accessible full-text PDFs are supplied to the model. The same Paper A and Paper B abstract text is used unchanged for both prompting strategies. Public full-text PDF URLs are recorded in the paper_sources file; PDF copies are not committed to this repository.",
+  "selection_status": "This is the originally selected candidate set sent to the teaching assistant for the paper-pair checkpoint. TA feedback is pending. Do not replace these candidates unless the TA requests a change.",
+  "pairs": [
+    {
+      "pair_id": "asadi-pair1",
+      "domain": "computer science / video-game security / anti-cheat",
+      "research_question": "How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?",
+      "pair_review_note": "Provisional candidate. The papers address the same broad anti-cheat problem but use different games, datasets, model architectures, and evaluation metrics. Treat this as a methodological/scope comparison, not a direct head-to-head benchmark or proof that one model is better.",
+      "paper_a": {
+        "title": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games",
+        "authors": "Mille Mei Zhen Loo, Gert Luzkov, and Paolo Burelli",
+        "year": 2025,
+        "doi_or_url": "https://doi.org/10.1109/CoG64752.2025.11114092",
+        "full_text_pdf": "https://arxiv.org/pdf/2508.06348",
+        "abstract_text": "Cheating in online video games compromises the integrity of gaming experiences. Anti-cheat systems, such as VAC (Valve Anti-Cheat), face significant challenges in keeping pace with evolving cheating methods without imposing invasive measures on users’ systems. This paper presents AntiCheatPT 256, a transformer-based machine learning model designed to detect cheating behaviour in Counter-Strike 2 using gameplay data. To support this, we introduce and publicly release CS2CD: A labelled dataset of 795 matches. Using this dataset, 90,707 context windows were created and subsequently augmented to address class imbalance. The transformer model, trained on these windows, achieved an accuracy of 89.17% and an AUC of 93.36% on an unaugmented test set. This approach emphasizes reproducibility and real-world applicability, offering a robust baseline for future research in data-driven cheat detection."
+      },
+      "paper_b": {
+        "title": "Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games",
+        "authors": "Jiayi Zhang, Chenxin Sun, Yue Gu, Qingyu Zhang, Jiayi Lin, Xiaojiang Du, and Chenxiong Qian",
+        "year": 2026,
+        "doi_or_url": "https://doi.org/10.1109/TIFS.2025.3635024",
+        "full_text_pdf": "https://arxiv.org/pdf/2409.14830",
+        "abstract_text": "The gaming industry has experienced substantial growth, but cheating in online games poses a significant threat to the integrity of the gaming experience. Cheating, particularly in first-person shooter (FPS) games, can lead to substantial losses for the game industry. Existing anti-cheat solutions have limitations, such as client-side hardware constraints, security risks, server-side unreliable methods, and both-sides suffer from a lack of comprehensive real-world datasets. To address these limitations, the paper proposes HAWK, a server-side FPS anti-cheat framework for the popular game CS:GO. HAWK utilizes machine learning techniques to mimic human experts’ identification process, leverages novel multi-view features, and is equipped with a well-defined workflow. HAWK is evaluated with the first large and real-world datasets containing multiple cheat types and cheating sophistication, and it exhibits promising efficiency and acceptable overheads, shorter ban times, higher recall and similar false positive rate compared to the in-use anti-cheat, and the ability to capture cheaters who evaded official inspections."
+      }
+    },
+    {
+      "pair_id": "asadi-pair2",
+      "domain": "cybersecurity / AI-generated phishing / stylometric detection",
+      "research_question": "How reliably can stylometric machine-learning systems detect LLM-generated phishing emails, especially when the generating LLM changes?",
+      "pair_review_note": "Provisional candidate. Gutierrez et al. explicitly describe their work as confirming and extending Opara et al. The later paper does not refute the earlier within-generator result; it expands evaluation to cross-generator transfer and threshold calibration. This is a scope/conditions comparison, not a direct contradiction.",
+      "paper_a": {
+        "title": "Evaluating spam filters and Stylometric Detection of AI-generated phishing emails",
+        "authors": "Chidimma Opara, Paolo Modesti, and Lewis Golightly",
+        "year": 2025,
+        "doi_or_url": "https://doi.org/10.1016/j.eswa.2025.127044",
+        "full_text_pdf": "https://research.tees.ac.uk/ws/files/94462470/94408025.pdf",
+        "abstract_text": "The advanced architecture of Large Language Models (LLMs) has revolutionised natural language processing by enabling the creation of text that convincingly mimics legitimate human communication, including phishing emails. As AI-generated phishing emails become increasingly sophisticated, a critical question arises: How effectively can current email systems and detection mechanisms identify these threats? This study addresses this issue by analysing 63 AI-generated phishing emails created using GPT-4o. It evaluates the effectiveness of major email services, Gmail, Outlook, and Yahoo, in filtering these malicious communications. The findings reveal that Gmail and Outlook allowed more AI-generated phishing emails to bypass their filters compared to Yahoo, highlighting vulnerabilities in existing email filtering systems. To mitigate these challenges, we applied 60 stylometric features across four machine learning models: Logistic Regression, Support Vector Machine, Random Forest, and XGBoost. Among these, XGBoost demonstrated superior performance, achieving 96% accuracy and an AUC score of 99%. Key features such as imperative verb count, clause density, and first-person pronoun usage were instrumental to the model’s success. The dataset of AI-generated phishing emails is publicly available on Kaggle to foster further research."
+      },
+      "paper_b": {
+        "title": "Cross-model evaluation of phishing detectors against LLM-generated emails",
+        "authors": "Rommel Gutierrez, William Villegas-Ch, and Jaime Govea",
+        "year": 2026,
+        "doi_or_url": "https://doi.org/10.3389/fdata.2026.1883452",
+        "full_text_pdf": "https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2026.1883452/pdf",
+        "abstract_text": "Phishing remains a prevalent cyberattack vector, and the widespread adoption of large language models (LLMs) has enabled adversaries to generate grammatically correct and contextually coherent phishing emails at scale, against which conventional detection systems are less effective. Although stylometric methods achieve over 95% accuracy within a single generator, their performance has not been systematically evaluated when the source model changes between training and deployment. This represents a significant gap, as adversaries can switch generators rapidly. A balanced corpus of 9,986 phishing emails was assembled, comprising 4,986 emails generated by three modern LLMs (GPT-4.1, DeepSeek 3.2, and Llama 3.3 70B) across five thematic categories, and 5,000 human phishing emails sampled in a stratified manner from five public sources. Seventeen stylometric features were extracted, and Logistic Regression and XGBoost classifiers were evaluated under intra-model, cross-model, threshold-recalibrated, cross-dataset, and aggregated-pool settings. Intra-model F1 scores reached 0.96 under stratified cross-validation and 0.999 on held-out splits used for the cross-model matrix. However, cross-model F1 dropped by 28.0 percentage points under the default decision threshold of 0.5. Notably, the area under the receiver operating characteristic curve remained above 0.96 in every off-diagonal cell, indicating that discriminative information is preserved even though the decision threshold is generator-specific. Recalibrating the threshold on a small target subset reduced the gap to 4.0 percentage points (an 86% reduction), and an aggregated-pool detector achieved F1 = 0.997 on each generator. This work reframes cross-model phishing detection from a problem of model incompatibility to one of practical calibration, and provides two deployable solutions, threshold recalibration on a small target slice and aggregated-pool training, along with a publicly released multi-LLM corpus."
+      }
+    },
+    {
+      "pair_id": "asadi-pair3",
+      "domain": "software engineering / developer productivity / generative AI",
+      "research_question": "Does access to generative-AI coding assistance improve or reduce software developer productivity in real development work?",
+      "pair_review_note": "Provisional candidate. The studies report productivity effects in opposite directions but operationalize productivity differently: time per predefined task versus weekly completed-task output. Do not compare the two percentages as if they measured the same quantity.",
+      "paper_a": {
+        "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+        "authors": "Joel Becker, Nate Rush, Beth Barnes, and David Rein",
+        "year": 2025,
+        "doi_or_url": "https://arxiv.org/abs/2507.09089",
+        "full_text_pdf": "https://arxiv.org/pdf/2507.09089",
+        "abstract_text": "Despite widespread adoption, the impact of AI tools on software development in the wild remains understudied. We conduct a randomized controlled trial (RCT) to understand how AI tools at the February–June 2025 frontier affect the productivity of experienced open-source developers. 16 developers with moderate AI experience complete 246 tasks in mature projects on which they have an average of 5 years of prior experience. Each task is randomly assigned to allow or disallow usage of early-2025 AI tools. When AI tools are allowed, developers primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet. Before starting tasks, developers forecast that allowing AI will reduce completion time by 24%. After completing the study, developers estimate that allowing AI reduced completion time by 20%. Surprisingly, we find that allowing AI actually increases completion time by 19%—AI tooling slowed developers down. This slowdown also contradicts predictions from experts in economics (39% shorter) and ML (38% shorter). To understand this result, we collect and evaluate evidence for 21 properties of our setting that a priori could contribute to the observed slowdown effect—for example, the size and quality standards of projects, or prior developer experience with AI tooling. Although the influence of experimental artifacts cannot be entirely ruled out, the robustness of the slowdown effect across our analyses suggests it is unlikely to primarily be a function of our experimental design."
+      },
+      "paper_b": {
+        "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+        "authors": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz",
+        "year": 2025,
+        "doi_or_url": "https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf",
+        "full_text_pdf": "https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf",
+        "abstract_text": "This study evaluates the effect of generative AI on software developer productivity via randomized controlled trials at Microsoft, Accenture, and an anonymous Fortune 100 company. These field experiments, run by the companies as part of their ordinary course of business, provided a random subset of developers with access to an AI-based coding assistant suggesting intelligent code completions. Though each experiment is noisy, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool. Notably, less experienced developers had higher adoption rates and greater productivity gains."
+      }
+    }
+  ]
+}

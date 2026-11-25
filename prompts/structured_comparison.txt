@@ -1,0 +1,13 @@
+Compare the two scientific papers systematically using the supplied abstracts before answering. Consider: (1) whether they ask the same or closely related research question; (2) their populations, games, datasets, LLM generators, and settings; (3) their methods and outcome measures; (4) whether the reported results point in different directions or instead differ in scope/conditions; and (5) whether the apparent disagreement is best explained by methodology, failed replication, or a difference in definitions/scope.
+
+Do not treat results measured on different outcomes or non-matching datasets as directly interchangeable. If the later paper confirms, extends, or qualifies the earlier paper rather than refuting it, explicitly say so. Do not invent facts absent from the abstracts.
+
+Choose exactly one conflict_type from: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information.
+
+Return only valid JSON with exactly these keys: conflicting_claim, conflict_type, explanation. The explanation must contain 2-4 sentences and state the key reason for the disagreement or scope difference.
+
+Paper A: {paper_a_title}
+{paper_a_text}
+
+Paper B: {paper_b_title}
+{paper_b_text}

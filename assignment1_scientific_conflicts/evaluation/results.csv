@@ -1,7 +1,0 @@
-﻿pair,pair_topic,strategy,gold_conflict_type,model_conflict_type,conflict_type_correct,main_claim_identified,explanation_score_1_to_5,manual_note
-pair1,Video-game anti-cheat,zero_shot,methodological_disagreement,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.
-pair1,Video-game anti-cheat,structured_comparison,methodological_disagreement,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.
-pair2,AI-generated phishing,zero_shot,definition_scope_mismatch,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.
-pair2,AI-generated phishing,structured_comparison,definition_scope_mismatch,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.
-pair3,AI coding productivity,zero_shot,methodological_disagreement,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.
-pair3,AI coding productivity,structured_comparison,methodological_disagreement,,Pending,Not manually rated,Not rated,Pending fresh Groq output and human review.

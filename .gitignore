@@ -1,0 +1,17 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local source-paper PDF copies (use public links in PAPER_SOURCES.md)
+sources/pdfs/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

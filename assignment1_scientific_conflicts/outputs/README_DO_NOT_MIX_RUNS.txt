@@ -1,1 +1,0 @@
-The previous local Groq output folder may contain results for the superseded ego-depletion/minimum-wage pair set. Do not use it for the restored candidate papers. The updated runner writes to outputs/groq_run_submitted_pairs/. This package intentionally includes no precomputed model outputs for the restored papers; generate them only after the TA checkpoint decision.
