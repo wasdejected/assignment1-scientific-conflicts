@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare fresh Groq outputs with the current provisional gold labels."""
+"""Compare fresh Groq outputs with the the gold labels."""
 from __future__ import annotations
 import argparse
 import csv
@@ -106,7 +106,7 @@ def main() -> int:
                     "conflict_type_correct": "Yes" if model["conflict_type"] == gold["conflict_type"] else "No",
                     "main_claim_identified": "Yes" if claim is True else ("No" if claim is False else "Not manually rated"),
                     "explanation_score_1_to_5": str(score) if score is not None else "Not rated",
-                    "manual_note": manual.get("review_note", "Review this output against the provisional gold label."),
+                    "manual_note": manual.get("review_note", "Review this output against the gold label and original papers."),
                 })
 
         csvpath.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +120,7 @@ def main() -> int:
         claim_ok = sum(row["main_claim_identified"] == "Yes" for row in claim_reviews)
         scores = [int(row["explanation_score_1_to_5"]) for row in rows if row["explanation_score_1_to_5"].isdigit()]
         print(f"Saved: {csvpath}")
-        print(f"Conflict type correct: {type_ok}/6 (automatic comparison with provisional gold labels)")
+        print(f"Conflict type correct: {type_ok}/6 (automatic comparison with gold labels)")
         print(f"Main claim identified: {claim_ok}/{len(claim_reviews)} manually rated")
         if scores:
             print(f"Mean explanation score: {sum(scores) / len(scores):.2f}/5 ({len(scores)}/6 rated)")

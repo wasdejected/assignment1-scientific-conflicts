@@ -94,8 +94,8 @@ def validate_project_files() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         if pair["pair_id"] in seen:
             raise ValueError(f"Duplicate pair_id: {pair['pair_id']}")
         seen.add(pair["pair_id"])
-        if not pair.get("domain") or not pair.get("research_question") or not pair.get("pair_review_note"):
-            raise ValueError(f"{short}: domain, research_question, and pair_review_note are required")
+        if not pair.get("domain") or not pair.get("research_question") or not pair.get("comparison_note"):
+            raise ValueError(f"{short}: domain, research_question, and comparison_note are required")
         for paper_key in ("paper_a", "paper_b"):
             paper = pair.get(paper_key, {})
             for field in ("title", "authors", "year", "doi_or_url", "abstract_text", "full_text_pdf"):
@@ -126,8 +126,8 @@ def validate_project_files() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
 def validate_cached() -> None:
     data, pairs = validate_project_files()
-    print(f"Validated {len(pairs)} paper pairs and matching provisional gold labels.")
-    print("No Groq request was made. TA approval is still a separate checkpoint.")
+    print(f"Validated {len(pairs)} paper pairs and matching gold labels.")
+    print("Input and gold-label checks passed. No Groq request was made.")
 
 
 def render(template: str, a: dict[str, Any], b: dict[str, Any]) -> str:
@@ -156,7 +156,7 @@ def check_connection(client: Any, model: str) -> None:
 def call_groq(client: Any, model: str, prompt: str, label: str) -> dict[str, str]:
     system_text = (
         "You are conducting a careful scientific-paper comparison for a university assignment. "
-        "Use only the supplied paper summaries. Do not invent evidence or force a direct contradiction "
+        "Use only the supplied paper abstracts. Do not invent evidence or force a direct contradiction "
         "when the summaries support only a methodological or scope difference. Return the requested JSON object."
     )
     last_error: Exception | None = None
@@ -250,8 +250,7 @@ def run(output_dir: Path, selected: str | None, model: str) -> None:
             {"pair_id": p["pair_id"], "paper_a": p["paper_a"]["title"], "paper_b": p["paper_b"]["title"]}
             for p in pairs
         ],
-        "selection_status": data.get("selection_status", "not specified"),
-        "note": "Fresh Groq API outputs. Compare against provisional gold labels and manually review claim and explanation quality before using in the report.",
+        "note": "Fresh Groq API outputs for the three paper pairs and two prompting strategies. Review every response against the gold labels and original papers.",
     }
     (output_dir / "run_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Completed {total} Groq model calls. Outputs: {output_dir}")

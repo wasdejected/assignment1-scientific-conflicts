@@ -1,8 +1,6 @@
-# Selected paper pairs and full-text sources
+# Paper pairs and full-text sources
 
-**Status:** This is the original candidate set sent to the teaching assistant for the paper-pair checkpoint. Approval/feedback is pending. Keep these pairs until the TA responds; if a pair is rejected, revise it based on that feedback.
-
-All six papers have openly accessible full-text PDFs through the links below. The repository records those public PDF URLs; it does not redistribute copies of the papers. The model input in `data/pairs.json` contains the exact abstracts transcribed from the PDFs, and both prompting strategies receive the same text.
+All six papers have openly accessible full-text PDFs through the links below. The repository records those public PDF URLs; it does not redistribute copies of the papers. The model input in `data/pairs.json` contains the abstracts used in the experiment, and both prompting strategies receive the same text.
 
 ## Pair 1 - Video-game security / anti-cheat
 
@@ -12,7 +10,7 @@ All six papers have openly accessible full-text PDFs through the links below. Th
 
 **Relevant findings.** AntiCheatPT evaluates a transformer-based detector on Counter-Strike 2 and reports 89.17% accuracy and 93.36% ROC AUC on an unaugmented test set built from 795 matches. HAWK evaluates a server-side multi-view framework on CS:GO; its dataset includes 2,979 aimbots, 2,971 wallhacks, and 56,041 players, and the paper reports up to 84% recall and 80% accuracy for the relevant detection tasks, as well as high recall and similar false-positive rate versus the in-use anti-cheat.
 
-**Interpretation caveat.** These are not results from a shared benchmark: the games, data, models, class definitions, and reported metrics differ. The pair is a provisional comparison of data-driven anti-cheat effectiveness and may be judged by the TA to be insufficiently conflicting. Do not claim that one paper proves the other wrong or compare 89.17% accuracy with HAWK's reported recall/accuracy as if they were measured identically.
+**Interpretation.** The studies do not use a shared benchmark: the games, data, models, class definitions, and reported metrics differ. This is a methodological comparison of data-driven anti-cheat approaches under different evaluation conditions. The reported accuracy, AUC, and recall values should not be treated as directly comparable estimates.
 
 ## Pair 2 - Cybersecurity / AI-generated phishing detection
 
@@ -22,7 +20,7 @@ All six papers have openly accessible full-text PDFs through the links below. Th
 
 **Relevant findings.** Opara et al. evaluate 63 GPT-4o-generated phishing emails, email-service filtering, and stylometric classifiers; their abstract reports 96% accuracy and 99% AUC for XGBoost. Gutierrez et al. evaluate 9,986 phishing emails and three generators (GPT-4.1, DeepSeek 3.2, and Llama 3.3 70B). Their study reports a 28-percentage-point default-threshold cross-generator F1 gap, reduced to 4 points after threshold recalibration; pooled training reaches F1 = 0.997 on each generator.
 
-**Interpretation caveat.** Gutierrez et al. explicitly state that their high within-generator results confirm and extend Opara et al. (2025). Thus the newer paper does not refute the older single-generator result; it expands the evaluation to generator transfer and calibration. This pair is a provisional scope/conditions comparison, not a direct contradiction. The TA may decide that it does not satisfy the assignment's requirement for genuinely different conclusions.
+**Interpretation.** The papers examine different evaluation scopes. Opara et al. report within-generator performance for GPT-4o-generated messages, while Gutierrez et al. add cross-generator testing and threshold calibration. The comparison asks whether strong within-generator scores establish robustness to unseen generators; the later study reports a transfer gap under the default threshold and evaluates ways to reduce it. This is best framed as a definition/scope mismatch across deployment conditions.
 
 ## Pair 3 - Generative AI and software-developer productivity
 
@@ -32,8 +30,5 @@ All six papers have openly accessible full-text PDFs through the links below. Th
 
 **Relevant findings.** Becker et al. report that allowing AI tools increased completion time by 19% in an RCT involving 16 experienced open-source developers and 246 tasks. Cui et al. report a 26.08% increase in completed tasks across three company field experiments involving 4,867 developers.
 
-**Interpretation caveat.** The studies differ in participants, tools, work settings, and outcome measures (time per predefined task versus completed-task output). Their percentages are not directly comparable; the disagreement is methodological and requires explanation rather than a simple comparison of magnitudes.
+**Interpretation.** The studies differ in participants, tools, work settings, and outcome measures (time per predefined task versus completed-task output). Their percentages are not directly comparable; this is a methodological disagreement that must be interpreted in the context of each study design.
 
-## Notes for the checkpoint
-
-The three pairs above are the intended candidate set for the TA's review. Pair 1 and Pair 2 have explicit scope/method comparability concerns, which are documented rather than hidden. If the TA rejects either pair, replace only the pair(s) identified in the feedback and update `data/pairs.json`, the corresponding gold label, and the source/report files together before generating new outputs.
