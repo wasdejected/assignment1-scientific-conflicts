@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A reports that stylometric detection using XGBoost achieves 96% accuracy on AI-generated phishing emails from GPT-4o, while Paper B shows that when the generator changes, the same stylometric models suffer a large drop in F1 score (28 percentage points) unless thresholds are recalibrated.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Both studies evaluate stylometric detection of LLM‑generated phishing emails, but Paper A tests only a single generator (GPT‑4o) and reports high accuracy, whereas Paper B systematically examines multiple generators and reveals a cross‑model performance gap. The apparent disagreement stems from the difference in scope: Paper A’s results do not generalize to the multi‑generator setting explored by Paper B. Consequently, the conflict is due to differing definitions of the evaluation scenario rather than contradictory findings."
+}

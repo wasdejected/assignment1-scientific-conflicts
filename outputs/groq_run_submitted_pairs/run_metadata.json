@@ -1,0 +1,35 @@
+{
+  "provider": "Groq",
+  "generation_method": "Groq Chat Completions API via groq Python SDK",
+  "model_id": "openai/gpt-oss-120b",
+  "run_timestamp_utc": "2026-11-25T14:40:55.445377+00:00",
+  "strategies": [
+    "zero_shot",
+    "structured_comparison"
+  ],
+  "pair_count": 3,
+  "output_count": 6,
+  "input_data_sha256": "92b9fe26385f8171cd84a5d3630eaa01b1fae959e0855b57c0304f193dd8d588",
+  "prompt_sha256": {
+    "zero_shot": "be4744e2fa21da2497a770636e97be39f5259f5fd443b0dc450ef2bcb2303358",
+    "structured_comparison": "526ef166972e1edba86e4f97bb66f150addec618d45bc712d9a6245b07b128d6"
+  },
+  "paper_pairs": [
+    {
+      "pair_id": "asadi-pair1",
+      "paper_a": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games",
+      "paper_b": "Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games"
+    },
+    {
+      "pair_id": "asadi-pair2",
+      "paper_a": "Evaluating spam filters and Stylometric Detection of AI-generated phishing emails",
+      "paper_b": "Cross-model evaluation of phishing detectors against LLM-generated emails"
+    },
+    {
+      "pair_id": "asadi-pair3",
+      "paper_a": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "paper_b": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers"
+    }
+  ],
+  "note": "Fresh Groq API outputs for the three paper pairs and two prompting strategies. Review every response against the gold labels and original papers."
+}

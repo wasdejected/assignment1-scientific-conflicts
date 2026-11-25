@@ -73,21 +73,27 @@ Run both prompting strategies on all three pairs (six API calls):
 
 Six JSON responses and `run_metadata.json` are saved under `outputs/groq_run_submitted_pairs/`. Metadata records the model, paper titles, input hash, and prompt hashes so outputs from different input or prompt versions cannot be mixed accidentally.
 
-## Evaluate the six responses
+## Recorded Groq run and evaluation
 
-After the run:
+A complete six-call run was generated on 25 November 2026 with Groq model `openai/gpt-oss-120b`. The JSON responses and `run_metadata.json` are in `outputs/groq_run_submitted_pairs/`.
+
+The evaluator compared all six conflict types with the reference labels: **2/6 matched (33.3%)**. Both prompting strategies matched the label for Pair 2 and missed it for Pairs 1 and 3. An AI-assisted qualitative review judged the main claim identified in 6/6 responses and assigned a mean explanation score of **3.83/5** (zero-shot 4.00; structured comparison 3.67). The proposed qualitative ratings and their reasons are recorded in `evaluation/groq_run_submitted_pairs_manual_review.json`; the completed six-row table is `evaluation/groq_run_submitted_pairs_results.csv`. The author should verify the qualitative ratings before submission.
+
+To reproduce the evaluation from the saved outputs:
 
 ```cmd
-"C:\Users\erfan\AppData\Local\Programs\Python\Python313\python.exe" evaluate.py --outputs-dir outputs/groq_run_submitted_pairs --csv evaluation/results.csv
+"C:\Users\erfan\AppData\Local\Programs\Python\Python313\python.exe" evaluate.py --outputs-dir outputs/groq_run_submitted_pairs --csv evaluation/groq_run_submitted_pairs_results.csv --manual-review evaluation/groq_run_submitted_pairs_manual_review.json
 ```
 
-The evaluator checks conflict-type correctness against the gold labels and creates a six-row CSV. Manually fill in `main_claim_identified`, `explanation_score_1_to_5` (1-5), and `manual_note` for all six responses. Keep the completed CSV as the record of your manual evaluation.
+The evaluator verifies that the metadata input and prompt hashes match the current project before accepting the outputs. Do not mix outputs from a different paper-input or prompt version.
 
-## Failure analysis and report
+## Report
 
-The assignment requires a report of **no more than two pages** with: (1) the paper-pair rationale, (2) both prompts, (3) a six-row results table, (4) at least one actual model mistake and an explanation of what likely caused it, and (5) a short discussion of what the abstracts alone could not show.
+The two-page report is `reports/assignment1_report.pdf`. It includes the pair rationale, the prompting strategies, the six-row results table, one explained model failure, the abstract-only limitation discussion, and the AI/tool-use disclosure.
 
-There is no separate failure-test script or file required. The failure case must be selected from the six real model responses; do not invent one. The final report is a separate submission deliverable and should be completed from the generated JSON outputs and manually reviewed CSV.
+## Failure analysis
+
+The assignment requires at least one actual model mistake with an explanation of its likely cause. There is no separate failure-test script or file. The report discusses the Pair 3 category error using the saved Groq responses; do not invent or substitute a different failure case unless the analysis is updated.
 
 ## Git repository
 

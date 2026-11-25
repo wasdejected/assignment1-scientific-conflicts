@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A reports an accuracy of 89.17% and AUC of 93.36% for cheat detection in Counter-Strike 2 using a transformer model, while Paper B claims higher recall, shorter ban times, and comparable false‑positive rates for CS:GO using the HAWK framework.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "The two studies address cheat detection in different games (CS2 vs. CS:GO) and employ distinct datasets and model architectures, so their performance metrics are not directly comparable. The apparent disagreement stems from a mismatch in scope and evaluation criteria rather than contradictory empirical findings."
+}

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "AntiCheatPT focuses on cheat detection in Counter-Strike 2 using the CS2CD dataset, while HAWK targets Counter-Strike: Global Offensive with its own large real‑world dataset and multi‑view features.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "The two papers address cheat detection in different game titles, which have distinct gameplay mechanics, data collection pipelines, and cheat ecosystems. Because each study builds and evaluates its model on a game‑specific dataset, the reported performance metrics cannot be directly compared. This scope difference limits any substantive claim that one approach outperforms the other across FPS anti‑cheat systems."
+}

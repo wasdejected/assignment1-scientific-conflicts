@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A reports that allowing early-2025 AI tools increased task completion time by 19% (i.e., reduced productivity), whereas Paper B reports a 26% increase in completed tasks (i.e., increased productivity) when developers used a generative AI coding assistant.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Both studies address the same research question—how generative AI affects software developer productivity—but they reach opposite conclusions. The discrepancy likely stems from methodological differences: Paper A uses a small RCT with experienced open‑source developers on mature projects, while Paper B aggregates large field experiments across corporate settings with a broader skill range. These divergent populations, contexts, and measurement metrics (completion time vs. number of tasks) lead to contradictory reported effects."
+}
