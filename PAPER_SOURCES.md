@@ -32,3 +32,9 @@ All six papers have openly accessible full-text PDFs through the links below. Th
 
 **Interpretation.** The studies differ in participants, tools, work settings, and outcome measures (time per predefined task versus completed-task output). Their percentages are not directly comparable; this is a methodological disagreement that must be interpreted in the context of each study design.
 
+
+## How I found the papers
+
+I began with three topics that interested me: video-game anti-cheat, phishing detection, and AI-assisted software development. I searched Google Scholar for studies in those areas and also used AI tools to discover further candidates and search terms. I then checked the abstracts and relevant full-text sections, compared the research settings and results, and kept papers with openly accessible PDFs for the next assignment.
+
+**Version note for Pair 3, Paper B:** The PDF linked above is the June 2025 working-paper version used for this assignment. The work was later published online in *Management Science* on 27 February 2026 under DOI [10.1287/mnsc.2025.00535](https://doi.org/10.1287/mnsc.2025.00535). The experiment input and gold label keep the 2025 working-paper citation because that is the version used in this project.

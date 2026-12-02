@@ -1,5 +1,5 @@
 {
-  "review_basis": "AI-assisted qualitative review of the six Groq outputs against the project's gold labels and supplied paper abstracts. The student should read and confirm these judgments before submission.",
+  "review_basis": "These notes are an AI-assisted first review of the six Groq responses against the gold labels and supplied abstracts. The conflict-type matches are calculated automatically. The main-claim judgements and 1-5 explanation scores are subjective, so the author should check them against the saved responses before submission.",
   "ratings": [
     {
       "pair": "pair1",
