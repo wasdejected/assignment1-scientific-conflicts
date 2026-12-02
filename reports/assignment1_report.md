@@ -33,14 +33,14 @@ The full templates, including the Paper A/B placeholders and abstract text, are 
 
 | Pair | Prompt | Conflict type correct? | Main claim identified? | Explanation / 5 |
 |---|---|---:|---:|---:|
-| 1 - Anti-cheat | Zero-shot | No | Yes | 3 |
-| 1 - Anti-cheat | Structured | No | Yes | 3 |
+| 1 - Anti-cheat | Zero-shot | No | Yes | 4 |
+| 1 - Anti-cheat | Structured | No | Yes | 4 |
 | 2 - Phishing | Zero-shot | Yes | Yes | 4 |
 | 2 - Phishing | Structured | Yes | Yes | 4 |
-| 3 - AI coding | Zero-shot | No | Yes | 2 |
+| 3 - AI coding | Zero-shot | No | Yes | 4 |
 | 3 - AI coding | Structured | No | Yes | 3 |
 
-The automatic comparison found **2/6 correct conflict categories (33.3%)**. Each prompt got the Pair 2 category right, but both missed the reference category for Pairs 1 and 3. The main claim was identified in all six responses. The average explanation score was **3.16/5** . The conflict-type result is calculated automatically. The explanation scores are qualitative and the supporting notes are saved in `evaluation/`; I will confirm those scores against the six outputs before final submission.
+The automatic comparison found **2/6 correct conflict categories (33.3%)**. Each prompt got the Pair 2 category right, but both missed the reference category for Pairs 1 and 3. The main claim was identified in all six responses. The average explanation score was **3.83/5** . The conflict-type result is calculated automatically. The explanation scores are qualitative and the supporting notes are saved in `evaluation/`; I will confirm those scores against the six outputs before final submission.
 
 ## 4. One model failure
 
