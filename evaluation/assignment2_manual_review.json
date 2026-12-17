@@ -1,25 +1,25 @@
 {
-  "review_basis": "Manual audit of the six primary generic Top-4 responses (fixed and section-aware), checked against the saved retrieved_passages.json, response.json, the original source-paper passages and the gold-label evidence_a/evidence_b statements. evidence_a_retrieved and evidence_b_retrieved are true only when the complete key evidence set for that paper was retrieved; partial recovery is false and is explained in review_notes. citation_correct_count counts citation references that support the attached claim as written, not merely valid IDs. retrieval_helped is true only when both complete gold evidence sets (Paper A and Paper B) were retrieved; otherwise it is false. This field measures evidence completeness, not whether the LLM selected the correct conflict category. Focused-query and Top-8 runs are separate exploratory conditions and are not included in this six-response citation denominator.",
+  "review_basis": "Stricter manual audit of the six primary generic Top-4 responses (fixed and section-aware), checked against the saved retrieved passages, response JSON, and source-paper context. citation_correct_count counts reference-backed claims, not merely valid IDs. Two further inferential claims in the fixed responses were downgraded after re-review: fixed Pair 1 says the data-collection pipelines are distinct, and fixed Pair 2 says Paper A does not generalize to Paper B; those conclusions are not directly established by the cited passages. The section-aware Pair 1 and Pair 3 qualifications remain. retrieval_helped is true only when both complete gold evidence sets were retrieved. Focused-query and Top-8 runs are exploratory conditions and are excluded from this six-response citation denominator.",
   "reviews": [
     {
       "pair": "pair1",
       "chunking_method": "fixed",
       "evidence_a_retrieved": true,
       "evidence_b_retrieved": false,
-      "citation_correct_count": 4,
+      "citation_correct_count": 3,
       "citation_total_count": 4,
       "retrieval_helped": false,
-      "review_notes": "Paper A's retrieved passages include the 795-match dataset and AntiCheatPT metrics. Paper B retrieval identified HAWK and its broad real-world/high-recall description but missed the gold-label dataset composition and exact 84% recall/80% accuracy evidence. All four cited source references support their attached paper-specific statements."
+      "review_notes": "Paper A's retrieved passages include the 795-match dataset and AntiCheatPT metrics. Paper B retrieval identified HAWK and its broad real-world/high-recall description but missed the gold-label dataset composition and exact 84% recall/80% accuracy evidence. One citation-backed comparative claim says the papers use distinct data-collection pipelines; this is an inference not established by the retrieved passages."
     },
     {
       "pair": "pair2",
       "chunking_method": "fixed",
       "evidence_a_retrieved": true,
       "evidence_b_retrieved": false,
-      "citation_correct_count": 4,
+      "citation_correct_count": 3,
       "citation_total_count": 4,
       "retrieval_helped": false,
-      "review_notes": "Paper A's GPT-4o sample and 96% result were retrieved. Paper B retrieval found the 9,986-email/three-generator setup, 28-point default-threshold gap and pooled F1 result, but not the complete recalibration result reducing the gap to 4 points. The four cited references support the claims made in the response."
+      "review_notes": "Paper A's GPT-4o sample and 96% result were retrieved. Paper B retrieval found the 9,986-email/three-generator setup and 28-point default-threshold gap, but not the complete recalibration result reducing the gap to 4 points. The final statement that Paper A's result 'does not generalize' is an inference stronger than the cited passages establish."
     },
     {
       "pair": "pair3",
@@ -29,7 +29,7 @@
       "citation_correct_count": 4,
       "citation_total_count": 4,
       "retrieval_helped": true,
-      "review_notes": "Both papers' headline study designs and effects were retrieved: 16 developers/246 tasks/19% more time and three companies/4,867 developers/26.08% more completed tasks. The citations support the main claims; the model still incorrectly labels the relationship as definition_scope_mismatch."
+      "review_notes": "Both papers headline study designs and effects were retrieved: 16 developers/246 tasks/19% more time and three companies/4,867 developers/26.08% more completed tasks. Cited passages support the stated claims; the model still labels the relationship as definition_scope_mismatch."
     },
     {
       "pair": "pair1",
@@ -39,7 +39,7 @@
       "citation_correct_count": 3,
       "citation_total_count": 4,
       "retrieval_helped": true,
-      "review_notes": "Section-aware retrieval surfaced HAWK's detailed evidence (2,979 aimbots, 2,971 wallhacks, 56,041 players, up to 84% recall and 80% accuracy), improving the evidence available. One citation/inference in the final comparison needs qualification: a count of players should not be described as directly comparable to a count of matches. The model still outputs the wrong conflict type."
+      "review_notes": "Section-aware retrieval surfaced HAWK's detailed evidence (2,979 aimbots, 2,971 wallhacks, 56,041 players, up to 84% recall and 80% accuracy). One citation/inference in the final comparison needs qualification: a count of players should not be described as directly comparable to a count of matches. The model still outputs the wrong conflict type."
     },
     {
       "pair": "pair2",
@@ -59,7 +59,7 @@
       "citation_correct_count": 3,
       "citation_total_count": 4,
       "retrieval_helped": true,
-      "review_notes": "The headline effects and contextual passages were retrieved. One citation in the final comparison is only partial for the phrase 'self-selected issues': the METR paper describes familiar repositories and predefined real issues, not that developers self-selected the issues. The model still outputs definition_scope_mismatch instead of methodological_disagreement."
+      "review_notes": "The headline effects and contextual passages were retrieved. One citation in the final comparison is only partial for the phrase 'self-selected issues': the METR paper describes familiar repositories and real issues, not that developers self-selected the issues. The model still outputs definition_scope_mismatch instead of methodological_disagreement."
     }
   ]
 }

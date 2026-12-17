@@ -51,7 +51,11 @@ The implementation is in `rag_pipeline.py`:
 | Generation model | Groq `openai/gpt-oss-120b` |
 | Generation prompt | `prompts/rag_zero_shot.txt`, adapted from the Assignment 1 zero-shot prompt |
 
-The fixed-chunk preparation run reported 476 chunks: pair1_A 19, pair1_B 111, pair2_A 75, pair2_B 67, pair3_A 126, and pair3_B 78. The section-aware preparation output's total chunk count was not captured in the experiment log shared for this report, so no section-aware total is claimed here.
+The fixed-chunk preparation run reported 476 chunks: pair1_A 19, pair1_B 111, pair2_A 75, pair2_B 67, pair3_A 126, and pair3_B 78. The section-aware preparation output's total chunk count was not captured in the experiment log shared for this report, so no section-aware total is claimed. When rebuilding the section-aware index, record the final `Index ready: scientific_conflicts_section_aware (N chunks)` line printed by the program; it reports the actual total rather than an estimate.
+
+### Extraction and citation-metadata limitations
+
+The current parser uses PyMuPDF's sorted text extraction (`page.get_text("text", sort=True)`). This does not guarantee correct reading order for every two-column layout and may interleave text from adjacent columns. The original experiments were not re-run with a column-aware parser, so the recorded retrieval results should be interpreted with this limitation in mind. The heading detector is also heuristic: some stored section labels can contain sentence fragments or multiple headings. Page numbers are therefore the more reliable citation locator, and section labels should be manually checked before use. The report uses page-only citations where a section label could not be verified.
 
 ## 4. Setup and reproducibility on Windows
 
@@ -90,7 +94,22 @@ py rag_pipeline.py prepare --chunking section_aware
 py rag_pipeline.py run --chunking section_aware --top-k 4 --output-dir outputs\assignment2_section_aware
 ```
 
-The first run downloads the PDFs and the embedding model; internet access is required. PDFs are stored in the ignored `sources/pdfs/` directory, and persistent Chroma indexes are stored in the ignored `vector_store/` directory. They are intentionally not included in this project ZIP.
+The first run downloads the PDFs and the embedding model; internet access is required. PDFs are stored in the ignored `sources/pdfs/` directory, and persistent Chroma indexes are stored in the ignored `vector_store/` directory. They are intentionally not included in this repository.
+
+### Manual PDF download fallback
+
+If a publisher blocks the automated download, manually download each paper from the URL listed in `PAPER_SOURCES.md` (or `data/pairs.json`) and place the PDF in `sources/pdfs/` using these exact filenames:
+
+```text
+pair1_A.pdf
+pair1_B.pdf
+pair2_A.pdf
+pair2_B.pdf
+pair3_A.pdf
+pair3_B.pdf
+```
+
+Then run `py rag_pipeline.py prepare --chunking fixed` or `py rag_pipeline.py prepare --chunking section_aware`. The files must be valid PDFs; do not rename a publisher HTML landing page to `.pdf`.
 
 ### Optional retrieval-query experiments
 
@@ -108,15 +127,17 @@ After inspecting the retrieved evidence, repeat the relevant command without `--
 
 The `outputs/` directory preserves the retrieved passages and response JSON files shared during the work. `outputs/experiment_index.json` identifies the configurations and folders. The recorded classification results are:
 
-| Pair | Gold label | Assignment 1 (both prompts) | Fixed Top-4 generic | Fixed Top-4 focused query | Section-aware Top-4 generic |
-|---|---|---|---|---|---|
-| 1 - Anti-cheat | `methodological_disagreement` | Incorrect | Incorrect | Correct | Incorrect |
-| 2 - Phishing | `definition_scope_mismatch` | Correct | Incorrect | Incorrect | Correct |
-| 3 - AI coding | `methodological_disagreement` | Incorrect | Incorrect | Incorrect | Incorrect |
+| Pair | Gold label | Assignment 1 zero-shot | Assignment 1 structured | Fixed Top-4 generic | Fixed Top-4 focused query | Section-aware Top-4 generic |
+|---|---|---|---|---|---|---|
+| 1 - Anti-cheat | `methodological_disagreement` | Incorrect | Incorrect | Incorrect | Correct | Incorrect |
+| 2 - Phishing | `definition_scope_mismatch` | Correct | Correct | Incorrect | Incorrect | Correct |
+| 3 - AI coding | `methodological_disagreement` | Incorrect | Incorrect | Incorrect | Incorrect | Incorrect |
 
-The fixed Top-8 Pair 1 run retained the `definition_scope_mismatch` prediction and did not improve classification. The Top-8 retrieval added some irrelevant related-work/reference material and still missed parts of HAWK's quantitative evidence. The focused-query experiments each achieved 1/3 correct classifications; the section-aware generic condition also achieved 1/3. No single RAG configuration correctly classified all three pairs.
+The fixed Top-8 Pair 1 run retained the `definition_scope_mismatch` prediction and did not improve classification. The Top-8 retrieval added some irrelevant related-work/reference material and still missed parts of HAWK's quantitative evidence. The focused-query experiments each achieved 1/3 correct classifications; the section-aware generic condition also achieved 1/3. **RAG did not improve conflict-type accuracy over Assignment 1 prompting alone:** the best RAG conditions reached 1/3, matching (not exceeding) each Assignment 1 prompt strategy.
 
 The section-aware experiment improved retrieval for Pair 1 by surfacing HAWK's dataset composition and its reported maximum recall/accuracy. Pair 2 section-aware retrieval yielded the correct gold classification, although not all recalibration results were present in the retrieved context. Pair 3 retrieved useful discussion/conclusion context but the LLM still selected the wrong category.
+
+Each condition was run once on only three paper pairs. The observed change from 0/3 to 1/3 is therefore descriptive and suggestive, not robust evidence of a general improvement. Repeated runs and a larger set of paper pairs would be needed to assess stability.
 
 ## 6. Evaluation and manual review
 
@@ -126,11 +147,11 @@ The Assignment 2 instruction requires comparing the conflicting claim/type, chec
 py evaluate_rag.py
 ```
 
-The main citation audit covers the six generic Top-4 responses (three fixed and three section-aware). All six passed the code's citation-ID/source-membership validation. The manual review checked 24 citation references against their retrieved text and original source-paper sections; 22 supported the attached claim as written. The two 3/4 cases were section-aware Pair 1 and section-aware Pair 3; the other four primary responses were 4/4.
+The main citation audit covers the six generic Top-4 responses (three fixed and three section-aware). All six passed automated citation-ID/source-membership validation. After a stricter semantic review, **20/24 citation references (83.3%)** supported their attached claims as written. The four 3/4 cases are fixed Pair 1 (the claim of distinct data-collection pipelines is an inference), fixed Pair 2 ("does not generalize" is stronger than the retrieved evidence establishes), section-aware Pair 1 (player and match counts are different units), and section-aware Pair 3 ("self-selected issues" is unsupported). The fixed Pair 3 and section-aware Pair 2 responses were 4/4.
 
-The Pair 1 qualification concerns comparing player and match counts as if they were like-for-like dataset-size measures. The Pair 3 qualification concerns wording that calls tasks "self-selected" when the source supports familiar repositories and real tasks, but not that specific claim.
+For HAWK's dataset and metric figures, the report cites page 2 without a section label because the extracted section metadata is not dependable enough to support that more specific locator. The detailed table in `evaluation/assignment2_citation_audit.csv` records the revised counts and qualifications.
 
-In `assignment2_manual_review.json`, `retrieval_helped` is true only when the complete gold evidence sets for both papers were retrieved; it is false when either paper's evidence set was incomplete. This records evidence completeness, not whether the LLM selected the correct conflict type. Citation-ID validation confirms only that a citation refers to a passage supplied to the model; it does not prove semantic entailment.
+In `assignment2_manual_review.json`, `retrieval_helped` is true only when the complete gold evidence sets for both papers were retrieved; it is false when either paper's evidence set was incomplete. This records evidence completeness, not whether the LLM selected the correct conflict type. The focused-query evidence sets were not included in this six-response completeness audit and are marked not assessed in the report table. Citation-ID validation confirms only that a citation refers to a passage supplied to the model; it does not prove semantic entailment.
 
 ## 7. When retrieval can make answers worse
 
@@ -139,6 +160,7 @@ The experiments show several failure modes:
 - A larger `top_k` can add related-work or reference passages without retrieving the decisive result table (Pair 1 Top-8).
 - A relevant passage may still be incomplete or split across chunks, hiding a metric or its experimental qualification.
 - Similarity ranking can favour an abstract or a prior-study comparison over the paper's own experiment.
+- Two-column extraction can interleave text, while heuristic section detection can attach misleading section labels.
 - Even when relevant passages are retrieved, an LLM can conflate different tasks or outcomes and choose the wrong conflict category (Pairs 2 and 3).
 - Structurally valid citations can accompany an overstatement or an inference the passage does not fully support.
 
