@@ -1,8 +1,8 @@
 # Engineering with Generative AI - Assignments 1 and 2
 
-**Course:** Engineering with Generative AI, Winter Semester 2026/27  
-**Student:** Erfan Asadi Gholami  
-**Repository:** `wasdejected/assignment1-scientific-conflicts`
+Course: Engineering with Generative AI, Winter Semester 2026/27  
+Student: Erfan Asadi Gholami  
+Repository: `wasdejected/assignment1-scientific-conflicts`
 
 This repository continues Assignment 1 and contains the RAG implementation and recorded experiments for Assignment 2. The same three paper pairs, gold labels, and repository are reused.
 
@@ -10,7 +10,7 @@ This repository continues Assignment 1 and contains the RAG implementation and r
 
 | Pair | Topic | Paper A | Paper B | Gold conflict type |
 |---|---|---|---|---|
-| 1 | Video-game anti-cheat | Loo et al. (2025), *AntiCheatPT* | Zhang et al. (2026), *HAWK* | `methodological_disagreement` |
+| 1 | Video-game anti-cheat | Loo et al. (2025), AntiCheatPT | Zhang et al. (2026), HAWK | `methodological_disagreement` |
 | 2 | AI-generated phishing | Opara et al. (2025) | Gutierrez et al. (2026) | `definition_scope_mismatch` |
 | 3 | AI coding productivity | Becker et al. (2025) | Cui et al. (2025 working-paper version) | `methodological_disagreement` |
 
@@ -22,7 +22,9 @@ The Pair 2 papers also differ in the target classification task: Opara et al. cl
 
 Assignment 1 compared `prompts/zero_shot.txt` and `prompts/structured_comparison.txt` using the same abstract text for both papers in each pair. The saved Groq run used `openai/gpt-oss-120b`.
 
-The recorded automatic conflict-type accuracy was **1/3 for zero-shot and 1/3 for structured comparison** (2/6 responses overall). The two prompt strategies are retained as separate result columns in `evaluation/assignment2_results_comparison.csv` and in the final report. The manually assessed mean explanation score was **4.00/5 for zero-shot** and **3.67/5 for structured comparison**. Zero-shot was therefore used as the starting prompt for Assignment 2. The original responses, results CSV, manual review, and Assignment 1 report remain in the repository.
+The recorded automatic conflict-type accuracy was 1/3 for zero-shot and 1/3 for structured comparison (2/6 responses overall). The two prompt strategies are retained as separate result columns in `evaluation/assignment2_results_comparison.csv` and in the final report. The manually assessed mean explanation score was 4.00/5 for zero-shot and 3.67/5 for structured comparison. Zero-shot was therefore used as the starting prompt for Assignment 2.
+
+The original responses, results CSV, manual review, and Assignment 1 report remain in the repository.
 
 ## 3. Assignment 2 RAG pipeline
 
@@ -49,14 +51,13 @@ The implementation is in `rag_pipeline.py`:
 | Generation model | Groq `openai/gpt-oss-120b` |
 | Generation prompt | `prompts/rag_zero_shot.txt`, adapted from the Assignment 1 zero-shot prompt |
 
-The fixed-chunk preparation run reported **476 chunks**: pair1_A 19, pair1_B 111, pair2_A 75, pair2_B 67, pair3_A 126, and pair3_B 78. The section-aware preparation output's total chunk count was not captured in the experiment log shared for this report, so no section-aware total is claimed here.
+The fixed-chunk preparation run reported 476 chunks: pair1_A 19, pair1_B 111, pair2_A 75, pair2_B 67, pair3_A 126, and pair3_B 78. The section-aware preparation output's total chunk count was not captured in the experiment log shared for this report, so no section-aware total is claimed here.
 
 ## 4. Setup and reproducibility on Windows
 
-Use Python 3.10 or newer. In Command Prompt, open the repository folder:
+Use Python 3.10 or newer. Open a Command Prompt in the repository folder, then run:
 
-```cmd
-cd C:\Users\erfan\Desktop\assignment1-scientific-conflicts
+```bat
 py --version
 py -m pip install -r requirements.txt
 py -m pytest -q
@@ -65,26 +66,26 @@ py rag_pipeline.py validate
 
 Set the Groq key in the current Command Prompt session. Do not write it into a project file, upload it, or commit it:
 
-```cmd
+```bat
 set "GROQ_API_KEY=YOUR_PRIVATE_GROQ_KEY"
 set "GROQ_MODEL=openai/gpt-oss-120b"
 ```
 
 Download and index all six papers for the fixed baseline:
 
-```cmd
+```bat
 py rag_pipeline.py prepare --chunking fixed
 ```
 
 Run all three fixed Top-4 pairs:
 
-```cmd
+```bat
 py rag_pipeline.py run --chunking fixed --top-k 4 --output-dir outputs\assignment2_fixed
 ```
 
 Build the independent section-aware index and run the same three pairs:
 
-```cmd
+```bat
 py rag_pipeline.py prepare --chunking section_aware
 py rag_pipeline.py run --chunking section_aware --top-k 4 --output-dir outputs\assignment2_section_aware
 ```
@@ -95,7 +96,7 @@ The first run downloads the PDFs and the embedding model; internet access is req
 
 Focused-query profiles are isolated experiments. Each profile is paper-specific and does not read `evidence_a` or `evidence_b` from the gold labels. Use `--retrieve-only` to inspect passages without making a Groq request:
 
-```cmd
+```bat
 py rag_pipeline.py run --chunking fixed --top-k 4 --pair pair1 --retrieval-profile pair1_focused --output-dir outputs\assignment2_pair1_focused_query --retrieve-only
 py rag_pipeline.py run --chunking fixed --top-k 4 --pair pair2 --retrieval-profile pair2_focused --output-dir outputs\assignment2_pair2_focused_query --retrieve-only
 py rag_pipeline.py run --chunking fixed --top-k 4 --pair pair3 --retrieval-profile pair3_focused --output-dir outputs\assignment2_pair3_focused_query --retrieve-only
@@ -109,8 +110,8 @@ The `outputs/` directory preserves the retrieved passages and response JSON file
 
 | Pair | Gold label | Assignment 1 (both prompts) | Fixed Top-4 generic | Fixed Top-4 focused query | Section-aware Top-4 generic |
 |---|---|---|---|---|---|
-| 1 - Anti-cheat | `methodological_disagreement` | Incorrect | Incorrect | **Correct** | Incorrect |
-| 2 - Phishing | `definition_scope_mismatch` | **Correct** | Incorrect | Incorrect | **Correct** |
+| 1 - Anti-cheat | `methodological_disagreement` | Incorrect | Incorrect | Correct | Incorrect |
+| 2 - Phishing | `definition_scope_mismatch` | Correct | Incorrect | Incorrect | Correct |
 | 3 - AI coding | `methodological_disagreement` | Incorrect | Incorrect | Incorrect | Incorrect |
 
 The fixed Top-8 Pair 1 run retained the `definition_scope_mismatch` prediction and did not improve classification. The Top-8 retrieval added some irrelevant related-work/reference material and still missed parts of HAWK's quantitative evidence. The focused-query experiments each achieved 1/3 correct classifications; the section-aware generic condition also achieved 1/3. No single RAG configuration correctly classified all three pairs.
@@ -121,11 +122,13 @@ The section-aware experiment improved retrieval for Pair 1 by surfacing HAWK's d
 
 The Assignment 2 instruction requires comparing the conflicting claim/type, checking citation correctness by hand, and checking whether the retriever found gold-label evidence in both papers. The completed review is in `evaluation/assignment2_manual_review.json`; the CSV comparison is generated by:
 
-```cmd
+```bat
 py evaluate_rag.py
 ```
 
-The main citation audit covers the six generic Top-4 responses (three fixed and three section-aware). All six passed the code's citation-ID/source-membership validation. The manual review checked 24 citation references against their retrieved text and original source-paper sections; 22 supported the attached claim as written. The two 3/4 cases were section-aware Pair 1 and section-aware Pair 3; the other four primary responses were 4/4. The Pair 1 qualification concerns comparing player and match counts as if they were like-for-like dataset-size measures. The Pair 3 qualification concerns wording that calls tasks "self-selected" when the source supports familiar repositories and real tasks, but not that specific claim.
+The main citation audit covers the six generic Top-4 responses (three fixed and three section-aware). All six passed the code's citation-ID/source-membership validation. The manual review checked 24 citation references against their retrieved text and original source-paper sections; 22 supported the attached claim as written. The two 3/4 cases were section-aware Pair 1 and section-aware Pair 3; the other four primary responses were 4/4.
+
+The Pair 1 qualification concerns comparing player and match counts as if they were like-for-like dataset-size measures. The Pair 3 qualification concerns wording that calls tasks "self-selected" when the source supports familiar repositories and real tasks, but not that specific claim.
 
 In `assignment2_manual_review.json`, `retrieval_helped` is true only when the complete gold evidence sets for both papers were retrieved; it is false when either paper's evidence set was incomplete. This records evidence completeness, not whether the LLM selected the correct conflict type. Citation-ID validation confirms only that a citation refers to a passage supplied to the model; it does not prove semantic entailment.
 
