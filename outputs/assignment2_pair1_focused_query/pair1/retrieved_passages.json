@@ -1,0 +1,107 @@
+{
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "domain": "computer science / video-game security / anti-cheat",
+  "research_question": "How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "pair1_focused",
+  "retrieval_queries": {
+    "A": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games\nFocus on AntiCheatPT's own study: CS2CD dataset construction, data collection, match and context-window counts, labelling procedure, train/test setup, transformer evaluation, test metrics (accuracy, AUC, precision, recall, confusion matrix), and limitations. Prioritize the paper's own Methods, Dataset, Experiments, Results, and Conclusion passages. Distinguish the authors' results from numbers reported about earlier studies.",
+    "B": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games\nFocus on HAWK's own empirical evaluation in Counter-Strike: Global Offensive (CS:GO). Retrieve the paper's experimental setup, real-world evaluation dataset, dataset composition, sample counts, player and match counts, categories of cheaters or cheat types, train/test or evaluation protocol, and HAWK's measured detection performance. Search especially for the authors' own accuracy, recall, precision, F1-score, false-positive rate, confusion matrix, and comparisons with baseline anti-cheat methods. Prefer the paper's Experiment, Dataset, Evaluation, Results, and tables/figures that report HAWK's own measurements. Do not select Related Works or References passages unless they directly report this paper's own results; do not confuse metrics from cited prior studies with HAWK's results."
+  },
+  "passages": {
+    "A": [
+      {
+        "rank": 1,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.1646268367767334,
+        "similarity": 0.8353731632232666,
+        "text": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games 1st Mille Mei Zhen Loo 2nd Gert Luˆzkov 3rd Paolo Burelli The IT-University of Copenhagen The IT-University of Copenhagen brAIn lab - Culture, Play and AI Section Copenhagen, Denmark Copenhagen, Denmark The IT-University of Copenhagen milo@itu.dk gelu@itu.dk Copenhagen, Denmark pabu@itu.dk Abstract—Cheating in online video games compromises the hyperparameters, or preprocessing steps are disclosed, thereby integrity of gaming experiences. Anti-cheat systems, such as VAC making it impossible to assess and reproduce their results [9]. (Valve Anti-Cheat), face significant challenges in keeping pace The combination of limited data access and closed-source with evolving cheating methods without imposing invasive meapractices hinder the ability to build on prior research. This sures on users’ systems. This paper presents AntiCheatPT 256, paper seeks to address that gap by developing and releasing2025 a transformer-based machine learning model designed to detect cheating behaviour in Counter-Strike 2 using gameplay data. a public labelled dataset and a transformer-based model for To support this, we introduce and publicly release CS2CD: cheat detection using data extracted from CS2 gameplay. A labelled dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved",
+        "citation_id": "A1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+        "section": "Multiple sections: Unsectioned text | A. Data collection",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.26665955781936646,
+        "similarity": 0.7333404421806335,
+        "text": "dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved an accuracy of 89.17% and an AUC of 93.36% on an unaugmented test set. This approach emphasizes widespread cheating problem and a feature allowing players reproducibility and real-world applicability, offering a robust to download match replays in the form of DEM files. This baseline for future research in data-driven cheat detection. contains detailed records of player actions, movement, and Index Terms—machine learning, cheat detection, online video interactions during matches, enabling in-depth analysis of game, dataset, transformer player behaviour. The existence of these files provided a[cs.AI] unique opportunity to build a labelled dataset for training and I. INTRODUCTION evaluating machine learning models for cheat detection. Despite the success of online games, such as Counter-Strike A. Data collection 2 (CS2), many games suffer from malicious parties that reduce the enjoyment of honest players seeking a challenge. Games While the log data for CS2 is not publicly available by using Valve Anti-Cheat (VAC), such as Counter-Strike 2 and default, we based the data collection on the data available Team Fortress 2, are especially under scrutiny due to the poor from the match sharing",
+        "citation_id": "A2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper A, Section V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+        "section": "V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre",
+        "page_start": 4,
+        "page_end": 4,
+        "distance": 0.28940945863723755,
+        "similarity": 0.7105905413627625,
+        "text": "gap by offering a com- Available: https://github.com/LaihoE/demoparser [12] H. Dunham, “Cheat Detection using Machine Learning within Counterprehensive, labelled resource for the research community. In Strike: Global Offensive,” Master’s thesis, College of Wooster, 2020. total, the dataset contains 317 matches with manually labelled cheaters and 478 matches, with no VAC banned players present. Although a fully manually labelled dataset would be ideal, the process of manually labelling cheaters remains timeconsuming. Additionally, a machine learning solution using the transformer architecture was proposed, performing similarly to",
+        "citation_id": "A3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper A, Section A. Data collection, pp. 1–2",
+        "section": "A. Data collection",
+        "page_start": 1,
+        "page_end": 2,
+        "distance": 0.32408732175827026,
+        "similarity": 0.6759126782417297,
+        "text": "50) of the data nor does it provide access to the code and data used. Although the authors reference the original “Attention Is All You Need” 1Code regarding the data collection is available at: https://github.com/ paper [8] as a basis for their model, no concrete architecture, Pinkvinus/CS2 demo scraper without VAC-banned players present, the precision of the non- dataset is 48.9 GB and is published as the CS2CD dataset, cheater label was 97. 2%. Taking a subsample (n = 50) of short for Counter-Strike 2 Cheat Detection, on huggingface2. the set with at least one VAC-banned player showed that the III. CHEAT DETECTION USING TRANSFORMERSprecision of the VAC-ban in detecting cheaters was 92.6% with a recall of 24.7%. Due to the poor metrics observed for this A. Context windows subset, all 317 DEM files containing at least one VAC-banned The data used as input for the transformer models in this paplayer were manually reviewed. The criteria for a player being per is segmented into multivariate time series blocks (context labelled a cheater are that there was evidence of cheating windows), containing a sequence of tick vectors, where each beyond a reasonable doubt. This implies that, in the scenario tick vector is comprised of specific data points from a match where a player was performing well but did not display any",
+        "citation_id": "A4"
+      }
+    ],
+    "B": [
+      {
+        "rank": 1,
+        "source_ref": "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+        "section": "Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.24560749530792236,
+        "similarity": 0.7543925046920776,
+        "text": "evaluations with strong performance. occurrence of false positives. HAWK achieves high detection • Open-source HAWK and dataset2 for future research. recall and acceptable accuracy in large real-world data sets with varying levels of sophistication of cheating. Table I listed II. BACKGROUND the comparison between HAWK and other detection methods. The section introduces anti-cheat, cheating techniques, the The key innovation of HAWK lies in its ability to mimic current state of cheating, and the replay design in FPS games. how human experts identify cheaters by focusing on three dimensions: analyzing the player’s point of view, statistically A. Server-Side and Client-Side Anti-Cheat evaluating the player’s performance, and assessing the player’s gaming sense and performance consistency. Building on these Client-side anti-cheats focus on data, process, and hardware dimensions, we design structured and temporal features that protection [9], [8], or detection by examining the existing precisely describe player behaviors. These features are selected cheats’ signatures [16], [17] or classifying through aiming befrom hundreds of candidates to ensure that they effectively havior [6]. Yet, attackers can bypass it with higher privileges, represent diverse behavioral patterns. HAWK replicates the by snifﬁng the detection report through side-channel attack human identiﬁcation process by leveraging machine learning [37] and altering them in the transport layer, or by changing techniques, including Long Short-Term Memory (LSTM) with the program’s signature [38].",
+        "citation_id": "B1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper B, Section B. Experimental Settings and Ground Truth, p. 11",
+        "section": "B. Experimental Settings and Ground Truth",
+        "page_start": 11,
+        "page_end": 11,
+        "distance": 0.30818384885787964,
+        "similarity": 0.6918161511421204,
+        "text": "time. Commerciallyindicates that HAWK is robust against mislabeled data. We also used anti-cheat methods are susceptible to this evolution (ex-compare the HAWK’s performance with the ofﬁcial in-use antiplained in Section VIII). However, HAWK starts the analysischeat in the next section, as it is relevant to MVIN. from the behavior, thus cheaters must appear the data-level TABLE IX: HAWK comparative study results to prior works distinctions mentioned in Section II-B. Hence, no matter how on the Aimbot test set. The optimal results are bolded. the cheats adapt, as long as the cheaters still want to gain unfair advantages, it is hard to bypass the detection of HAWK. To Method Accuracy Recall NPV AUC-ROC FPR address RQ.4, we test HAWK’s robustness to cheat evolution AccA[11] 0.103 0.997 0.897 0.558 0.997 using the Aimbot dataset. Classiﬁed through date, the dataset is HitAcc[12] 0.675 0.545 0.931 0.658 0.311 divided into partitions (40 matches per partition). The training HAWK 0.716 0.726 0.960 0.721 0.285 and validation are performed on all data up to the current partition. We compared its performance on the same test set with different partitions’ trained models. The reason for selectE. Comparative Analysis Among HAWK and Prior Works ing the Aimbot dataset is that during its collection window, an To answer RQ.7, we compare HAWK with two other repro- ofﬁcial mass ban",
+        "citation_id": "B2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper B, Section B. Experimental Settings and Ground Truth, p. 8",
+        "section": "B. Experimental Settings and Ground Truth",
+        "page_start": 8,
+        "page_end": 8,
+        "distance": 0.30914485454559326,
+        "similarity": 0.6908551454544067,
+        "text": "prior works are not open-sourced as listed in for this inconsistency is explained in Section VI-G). All demos Table I. Second, the data collection method is incompatible. are from real-world ranked matches within these windows, HAWK relies on post-game replay ﬁles, whereas prior studies ensuring that the cheats used by players remain black-box to modiﬁed the game engine or applied mods during gameplay. the anti-cheat system. Both datasets naturally contain varying Prior works are unable to extract data from the replay ﬁles. levels of cheating sophistication. The cheaters’ labels in the Third, installation on commercial clients or servers is infeaﬁrst labeling are acquired on the last day of data collection sible. Only if the prior designs are implemented before the for each set. These labels are used for training and most data collection, the data can then be gathered and evaluated. evaluations, as illustrated in Figure 5. Ofﬁcial inspections, However, the partner platform prohibits installing unveriﬁed which include proprietary closed-source anti-cheat systems programs on clients or servers due to legal restrictions. In and manual checks, are conducted continuously, with daily addition to the aforementioned reasons with commonality, we updates to the ban list. However, due to the lengthy ban cycle, also further state below the speciﬁc reasons for the detailed most cheaters are not banned immediately after cheating. To incomparability",
+        "citation_id": "B3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper B, Section VIII. RELATED WORKS, p. 14",
+        "section": "VIII. RELATED WORKS",
+        "page_start": 14,
+        "page_end": 14,
+        "distance": 0.31275689601898193,
+        "similarity": 0.6872431039810181,
+        "text": "dataset as discussed in Section V-B. CUPID [68] IX. CONCLUSION is a matchmaking design to optimize the user’s gameplay We proposed an FPS games’ server-side anti-cheat frameexperience. In terms of anti-cheat, it may be modiﬁed to work HAWK, drawing inspiration from how humans idenarrange cheaters within the same match so that they would tify cheaters. With promising experimental results, we have not appear in the normal matches. However, its applicability demonstrated HAWK’s real-world effectiveness, efﬁciency, and remains unknown since it does not target identifying cheaters. robustness in identifying cheaters in a modern FPS game. Client-side anti-cheats. BotScreen [6], the latest aimbot Ultimately, we hope HAWK can be a pathﬁnder for nextdetector, uses SGX to securely store and run its detection generation FPS anti-cheat, providing a valuable dataset and model with temporal aiming features. It constructs its dataset a reference for the follow-up research. using a self-setup server with 14 players in Deathmatch (gameplay is different from Rank) and evaluates with the deprecated open-source aimbot Osiris [69]. This setup may ACKNOWLEDGMENTS not accurately reﬂect performance against more sophisticated cheats or common cheating scenarios [70], [71], leaving its We thank 5EPlay for sharing and labeling the dataset. We real-world functionality unclear. It is also troubled by the appreciate Associate Editor Prof. Abderrahim Benslimane for deprecated TEE constraint [14], [15]. Invisibility Cloak [8]",
+        "citation_id": "B4"
+      }
+    ]
+  }
+}

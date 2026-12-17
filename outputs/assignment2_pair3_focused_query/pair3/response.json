@@ -1,0 +1,41 @@
+{
+  "conflicting_claim": "Paper A reports that generative AI assistance increased task completion time by 19%, indicating a slowdown in productivity, whereas Paper B reports a 26.08% increase in completed tasks, indicating a productivity boost.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A conducted a randomized controlled trial with 16 experienced open-source contributors working on real tasks in well-known repositories and found that allowing AI tools actually increased completion time by 19% [Paper A, Section Unsectioned text, p. 1]. Paper B evaluated the effect of a coding assistant across three large companies with 4,867 developers in real-world settings and observed a 26.08% increase in weekly completed tasks for those using the AI tool [Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1]. The tension arises because the two studies target different developer populations and outcome measures—experienced open-source contributors versus corporate developers, and task completion time versus number of completed tasks—making direct comparison of productivity effects problematic [Paper A, Section Multiple sections: 1.1 Background | 3. Using a fixed outcome measure (speedup on tasks defined before randomized treatment | 4. Recruiting experienced engineers with years of expertise in the target repositories, and | 2.1 Developers and Repositories, p. 4][Paper B, Section 1 Introduction, p. 2].",
+  "pair_short": "pair3",
+  "pair_id": "asadi-pair3",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "pair3_focused",
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section 1 Introduction, pp. 1–2",
+      "A2": "Paper A, Section Multiple sections: 1.1 Background | 3. Using a fixed outcome measure (speedup on tasks defined before randomized treatment | 4. Recruiting experienced engineers with years of expertise in the target repositories, and | 2.1 Developers and Repositories, p. 4",
+      "A3": "Paper A, Section Unsectioned text, p. 1",
+      "A4": "Paper A, Section 1.1 Background, p. 3",
+      "B1": "Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1",
+      "B2": "Paper B, Section Multiple sections: 6 Conclusion | References, pp. 19–21",
+      "B3": "Paper B, Section 1 Introduction, p. 2",
+      "B4": "Paper B, Section Multiple sections: 5 Heterogeneity Analysis | 6 Conclusion, p. 19"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section Unsectioned text, p. 1",
+      "Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1",
+      "Paper A, Section Multiple sections: 1.1 Background | 3. Using a fixed outcome measure (speedup on tasks defined before randomized treatment | 4. Recruiting experienced engineers with years of expertise in the target repositories, and | 2.1 Developers and Repositories, p. 4",
+      "Paper B, Section 1 Introduction, p. 2"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "conflicting_claim": "Paper A reports that allowing generative AI tools increased task completion time by 19%, indicating a slowdown in developer productivity, whereas Paper B reports a 26.08% increase in completed tasks, indicating a productivity boost.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A conducted a randomized controlled trial with 16 experienced open-source contributors completing 246 real repository tasks and found that AI assistance slowed developers down, increasing task completion time by 19% [Paper A, Section 1 Introduction, pp. 1–2]. Paper B combined three large-scale randomized trials across Microsoft, Accenture, and a Fortune 100 firm involving 4,867 developers and found that AI assistance led to a 26.08% increase in completed tasks [Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1]. The tension arises because the studies target different developer populations and work environments—experienced open-source contributors versus a broader set of high‑skilled corporate developers—making direct comparison of productivity effects problematic [Paper A, Section 1 Introduction, pp. 1–2][Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1].",
+  "pair_short": "pair3",
+  "pair_id": "asadi-pair3",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "generic",
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section 1 Introduction, pp. 1–2",
+      "A2": "Paper A, Section 1.1 Background, pp. 3–4",
+      "A3": "Paper A, Section Multiple sections: 1.1 Background | 3. Using a fixed outcome measure (speedup on tasks defined before randomized treatment | 4. Recruiting experienced engineers with years of expertise in the target repositories, and | 2.1 Developers and Repositories, p. 4",
+      "A4": "Paper A, Section Unsectioned text, p. 1",
+      "B1": "Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1",
+      "B2": "Paper B, Section 1 Introduction, p. 2",
+      "B3": "Paper B, Section 1 Introduction, p. 2",
+      "B4": "Paper B, Section Multiple sections: Abstract | 1 Introduction, pp. 1–2"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section 1 Introduction, pp. 1–2",
+      "Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1",
+      "Paper A, Section 1 Introduction, pp. 1–2",
+      "Paper B, Section Multiple sections: Unsectioned text | Abstract, p. 1"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

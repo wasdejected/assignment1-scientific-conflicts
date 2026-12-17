@@ -1,0 +1,41 @@
+{
+  "conflicting_claim": "Paper A reports that generative AI assistance slows down experienced open‑source developers, while Paper B reports that AI assistance increases software developer productivity in corporate field experiments",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A conducts a randomized controlled trial with 16 experienced open‑source contributors working on familiar large repositories and finds that allowing AI tools increases task completion time by 19% [Paper A, Section 1 Introduction, pp. 1–2]. Paper B evaluates randomized field experiments across Microsoft, Accenture, and a Fortune 100 firm with 4,867 developers and finds a 26.08% increase in completed tasks when AI code suggestions are provided [Paper B, Section Abstract, p. 1]. The tension arises because the two studies target different developer populations and work contexts—open‑source contributors on self‑selected issues versus corporate developers in business‑driven projects—making their productivity findings not directly comparable [Paper A, Section 4 Discussion, pp. 10–11][Paper B, Section 6 Conclusion, pp. 19–20].",
+  "pair_short": "pair3",
+  "pair_id": "asadi-pair3",
+  "chunking_method": "section_aware",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "generic",
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section 1 Introduction, pp. 1–2",
+      "A2": "Paper A, Section 1.1 Background, pp. 3–4",
+      "A3": "Paper A, Section Unsectioned text, p. 1",
+      "A4": "Paper A, Section 4 Discussion, pp. 10–11",
+      "B1": "Paper B, Section Unsectioned text, p. 1",
+      "B2": "Paper B, Section Abstract, p. 1",
+      "B3": "Paper B, Section 6 Conclusion, pp. 19–20",
+      "B4": "Paper B, Section 1 Introduction, pp. 2–3"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section 1 Introduction, pp. 1–2",
+      "Paper B, Section Abstract, p. 1",
+      "Paper A, Section 4 Discussion, pp. 10–11",
+      "Paper B, Section 6 Conclusion, pp. 19–20"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

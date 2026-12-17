@@ -1,0 +1,107 @@
+{
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "domain": "computer science / video-game security / anti-cheat",
+  "research_question": "How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?",
+  "chunking_method": "section_aware",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "generic",
+  "retrieval_queries": {
+    "A": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions.",
+    "B": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions."
+  },
+  "passages": {
+    "A": [
+      {
+        "rank": 1,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.17109668254852295,
+        "similarity": 0.828903317451477,
+        "text": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games 1st Mille Mei Zhen Loo 2nd Gert Luˆzkov 3rd Paolo Burelli The IT-University of Copenhagen The IT-University of Copenhagen brAIn lab - Culture, Play and AI Section Copenhagen, Denmark Copenhagen, Denmark The IT-University of Copenhagen milo@itu.dk gelu@itu.dk Copenhagen, Denmark pabu@itu.dk Abstract—Cheating in online video games compromises the hyperparameters, or preprocessing steps are disclosed, thereby integrity of gaming experiences. Anti-cheat systems, such as VAC making it impossible to assess and reproduce their results [9]. (Valve Anti-Cheat), face significant challenges in keeping pace The combination of limited data access and closed-source with evolving cheating methods without imposing invasive meapractices hinder the ability to build on prior research. This sures on users’ systems. This paper presents AntiCheatPT 256, paper seeks to address that gap by developing and releasing2025 a transformer-based machine learning model designed to detect cheating behaviour in Counter-Strike 2 using gameplay data. a public labelled dataset and a transformer-based model for To support this, we introduce and publicly release CS2CD: cheat detection using data extracted from CS2 gameplay. A labelled dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved",
+        "citation_id": "A1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper A, Section 2 TEST METRICS, p. 4",
+        "section": "2 TEST METRICS",
+        "page_start": 4,
+        "page_end": 4,
+        "distance": 0.2808527946472168,
+        "similarity": 0.7191472053527832,
+        "text": "the field, whilst being a fraction of the size of similar transformer models. All code and model weights are open-source, highlighting the reproducibility of this project as opposed to other projects using machine learning for cheat detection in video games. An area of development for the AntiCheatPT model is increasing the context window size while not overfitting to the training data, as that would increase the probability of cheating happening within a given context window. Overall, this projects shows that an open-source reproFig. 1. Confusion matrix Fig. 2. ROC ducible method for behavioural cheat detection can be feasible for game companies that avoid developing kernel-level anticheats, such as Valve. This effectively shows that hardwarelevel cheats can be discovered through the use of a server-side machine learning anti-cheat system.",
+        "citation_id": "A2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.29040640592575073,
+        "similarity": 0.7095935940742493,
+        "text": "dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved an accuracy of 89.17% and an AUC of 93.36% on an unaugmented test set. This approach emphasizes widespread cheating problem and a feature allowing players reproducibility and real-world applicability, offering a robust to download match replays in the form of DEM files. This baseline for future research in data-driven cheat detection. contains detailed records of player actions, movement, and Index Terms—machine learning, cheat detection, online video interactions during matches, enabling in-depth analysis of game, dataset, transformer player behaviour. The existence of these files provided a[cs.AI] unique opportunity to build a labelled dataset for training and I. INTRODUCTION evaluating machine learning models for cheat detection. Despite the success of online games, such as Counter-Strike",
+        "citation_id": "A3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper A, Section A. Data collection, p. 1",
+        "section": "A. Data collection",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.3312995433807373,
+        "similarity": 0.6687004566192627,
+        "text": "A. Data collection 2 (CS2), many games suffer from malicious parties that reduce the enjoyment of honest players seeking a challenge. Games While the log data for CS2 is not publicly available by using Valve Anti-Cheat (VAC), such as Counter-Strike 2 and default, we based the data collection on the data available Team Fortress 2, are especially under scrutiny due to the poor from the match sharing service csstats.gg. performance of the anti-cheat measures. Furthermore, the low This site allows participants to upload their matches and prices of cheats that can bypass VAC make cheating very displays the 50 most recent matches. Furthermore, the page accessible [1]. indicates whether a user participating in a match had been VAC-banned [10]. This information was used to create a script The design of VAC, like that of many other anti-cheats, is that scanned the site for publicly available match sharing intentionally obscure, despite security concerns [2]. Due to the codes, which can be used to download DEM files from Valve closed nature of commercial anti-cheat systems, academic reservers. The match sharing code, names of the VAC-banned search in cheat detection and open-source alternatives remains users, and other match information were saved to a CSV file.arXiv:2508.06348v1 limited. Although machine learning has been applied in this This file was used to select a balanced set",
+        "citation_id": "A4"
+      }
+    ],
+    "B": [
+      {
+        "rank": 1,
+        "source_ref": "Paper B, Section I. INTRODUCTION, p. 1",
+        "section": "I. INTRODUCTION",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.23475003242492676,
+        "similarity": 0.7652499675750732,
+        "text": "I. INTRODUCTION concurrent surveillance [9], [8] leading to increased clientHE gaming industry has experienced substantial growth side overheads, or frequent patching to counter varying cheat recently, with the global games market generating $187.7 signatures [16], [17], [18], [6], which requires extra engineer- T billion in 2024 and projected to generate $213.3 billion ing efforts and is considered to be less effective [13] since by 2027 [1]. However, cheating in online games poses a it only identiﬁes known and deprecated cheats. Importantly, signiﬁcant threat to the integrity of gaming experiences and client-side data and decision results are unreliable and easily disrupts gameplay balance. In 2023 alone, cheating led to an tampered with [27], [28], [29], [13]. Thus, the industry has estimated $29 billion losses, with 78% of players discouraged shifted towards server-side anti-cheat solutions [27], [28]. from playing due to cheating [2]. In particular, ﬁrst-person However, existing server-side solutions use basic features shooter (FPS) games, which account for 20.9% of total game and have low recall and accuracy. For instance, previous works sales [3], are particularly targeted by cheat developers because [10], [11], [13], [30], [31] use naive features like winning their stringent latency requirements make key computations on rates, playtime, or count shots on an invisible bait which are insufﬁcient or inapplicable for detecting today’s complexarXiv:2409.14830v2 the client side, creating",
+        "citation_id": "B1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper B, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.23885726928710938,
+        "similarity": 0.7611427307128906,
+        "text": "IEEE TRANSACTIONS ON INFORMATION FORENSICS AND SECURITY, VOL. X, NO. Y, NOVEMBER 2025 1 Identify As A Human Does: A Pathﬁnder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games Jiayi Zhang , Chenxin Sun , Yue Gu , Qingyu Zhang , Jiayi Lin , Xiaojiang Du , Fellow, IEEE, and Chenxiong Qian , Member, IEEE Abstract—The gaming industry has experienced substantial The most prevalent forms of cheating involve the use of growth, but cheating in online games poses a signiﬁcant threat aimbots to aid aiming and wallhacks to reveal opponents’ to the integrity of the gaming experience. Cheating, particularly positions, thus compromising game integrity [4], [5], [6]. in ﬁrst-person shooter (FPS) games, can lead to substantial Realizing the critical importance of game security [7], losses for the game industry. Existing anti-cheat solutions have limitations, such as client-side hardware constraints, security both academia and industry have proposed many anti-cheats risks, server-side unreliable methods, and both-sides suffer from solutions, applied either on the client side [6], [8], [9] or server a lack of comprehensive real-world datasets. To address these side [10], [11], [12], [13]. However, current solutions have the2025 limitations, the paper proposes HAWK, a server-side FPS anti- following limitations. cheat framework for the popular game CS:GO. HAWK utilizes Client-side solutions face hardware constraints, security and machine learning techniques to mimic human",
+        "citation_id": "B2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper B, Section II. BACKGROUND, p. 2",
+        "section": "II. BACKGROUND",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.30016064643859863,
+        "similarity": 0.6998393535614014,
+        "text": "II. BACKGROUND the comparison between HAWK and other detection methods. The section introduces anti-cheat, cheating techniques, the The key innovation of HAWK lies in its ability to mimic current state of cheating, and the replay design in FPS games. how human experts identify cheaters by focusing on three dimensions: analyzing the player’s point of view, statistically",
+        "citation_id": "B3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2",
+        "section": "A. Server-Side and Client-Side Anti-Cheat",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.31202179193496704,
+        "similarity": 0.687978208065033,
+        "text": "players. Thus, structures and dynamically adjusting anti-cheating priorities detecting cheats on the server is easier because it records all by developing a dedicated integration subsystem, MVIN. clients’ ﬁnal-state actions inﬂuencing the gameplay. But the prior works have the limitations mentioned in Section I. We evaluate HAWK on a mainstream FPS game, CS:GO. To the best of our knowledge, this paper is the ﬁrst serverB. Cheating in FPS Games side work using a substantial volume of real-world datasets Wallhack and aimbot are the two most prevalent typeswith different cheat types and levels of sophistication, making of cheats in FPS games [40]. Both types of cheats areHAWK and the datasets more convincing for industrial use. mainly done by accessing the client’s memory data or imageSpeciﬁcally, our dataset includes 2,979 aimbots and 2,971 information. Wallhack enables players to visually penetratewallhacks, totaling 56,041 players. The scale of the dataset obstructions like walls, which allows players to spot oppo-has increased by two orders of magnitude compared to the nents across the map and effortlessly track their movements,state-of-the-art work [6]. HAWK achieves at most 84% recall providing a signiﬁcant tactical advantage. Aimbot assists aand 80% accuracy in detecting aimbots and wallhacks. HAWK player’s aims and shots so that the cheaters gain transcendentoutperforms baselines in the separate comparisons across different subsystems, given HAWK’s diverse input data structures.",
+        "citation_id": "B4"
+      }
+    ]
+  }
+}

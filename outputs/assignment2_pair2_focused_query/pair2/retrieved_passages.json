@@ -1,0 +1,107 @@
+{
+  "pair_short": "pair2",
+  "pair_id": "asadi-pair2",
+  "domain": "cybersecurity / AI-generated phishing / stylometric detection",
+  "research_question": "How reliably can stylometric machine-learning systems detect LLM-generated phishing emails, especially when the generating LLM changes?",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "pair2_focused",
+  "retrieval_queries": {
+    "A": "Research question: How reliably can stylometric machine-learning systems detect LLM-generated phishing emails, especially when the generating LLM changes?\nPaper: Evaluating spam filters and Stylometric Detection of AI-generated phishing emails\nFocus on this paper's own single-generator study of stylometric detection for GPT-4o-generated phishing emails. Retrieve the dataset construction, phishing and legitimate-email sample design, stylometric feature extraction, experimental split or validation procedure, the four classifiers evaluated, and the paper's own performance results for accuracy, precision, recall, F1 and AUC. Include the XGBoost results and relevant confusion-matrix or ablation evidence when available. Distinguish the paper's phishing-versus-legitimate classification task from the separate task of identifying whether text was AI-generated. Prefer the authors' own Methods, Dataset, Results and tables; do not substitute metrics from cited studies.",
+    "B": "Research question: How reliably can stylometric machine-learning systems detect LLM-generated phishing emails, especially when the generating LLM changes?\nPaper: Cross-model evaluation of phishing detectors against LLM-generated emails\nFocus on this paper's own empirical cross-model transferability evaluation of stylometric phishing detectors across different LLM generators. Retrieve the generator-by-generator training/test matrix, the default decision-threshold results, the threshold-recalibration experiment and its effect on transferability, the cross-dataset evaluation, ROC-AUC results, and the aggregated-pool training condition. Identify which results are measured by the authors in this study and which are only comparisons with earlier papers. Prefer the paper's own Methods, Experimental Setup, Results, tables and figures. Do not select Related Works or References passages unless they directly explain the authors' own experiment; do not confuse prior-study scores with this paper's measured results."
+  },
+  "passages": {
+    "A": [
+      {
+        "rank": 1,
+        "source_ref": "Paper A, Section 4.1.2. Email themes experiment aimed to simulate natural human behaviour and assess, pp. 11–12",
+        "section": "4.1.2. Email themes experiment aimed to simulate natural human behaviour and assess",
+        "page_start": 11,
+        "page_end": 12,
+        "distance": 0.1560349464416504,
+        "similarity": 0.8439650535583496,
+        "text": "model performance. 60 stylometric features from the emails and applied them to four Section 5.3 provides a detailed analysis of the results from the four machine learning algorithms. machine learning classifiers (Logistic Regression, SVM, Random Forest, and XGBoost) to evaluate their effectiveness in distinguishing phishing 5. Results emails. Finally, to address RQ4, in Section 5.3.2, we performed an ablation study to assess the impact of removing key features on the To guide the discussion of the results conducted in this study, we XGBoost model’s performance, demonstrating the relative importance look at the following research questions: of stylometric features in phishing detection. C. Opara et al. Expert Systems With Applications 276 (2025) 127044 Algorithm 1: Phishing Email Detection Using Stylometric Features ‘‘verify’’, and ‘‘account’’. These terms add an authoritative tone to the emails, making them appear as if they are coming from legitimateInput: organisations. This strategic use of authority-related language helps • = {𝑒1, 𝑒2, … , 𝑒𝑁}: Dataset of 𝑁 emails, where each email 𝑒𝑖 is establish trust, a key tactic in phishing. a string. For urgency, terms like ‘‘urgent’’, ‘‘immediately’’, and ‘‘deadline’’ • = {𝑓1, 𝑓2, … , 𝑓𝑚}: Set of 𝑚 stylometric features. were prominent in the AI-generated emails. Incorporating these words • 𝐶: A machine learning classifier (e.g., XGBoost). creates a sense of time pressure, compelling the",
+        "citation_id": "A1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper A, Section 1. Introduction Phishing is a well-established social engineering strategy in which, p. 2",
+        "section": "1. Introduction Phishing is a well-established social engineering strategy in which",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.17071175575256348,
+        "similarity": 0.8292882442474365,
+        "text": "First, how effective are the spam filters of major email providers 3. Interpretable Machine Learning Approach: By applying these in detecting AI-generated phishing emails? Second, what stylometric stylometric features to four interpretable shallow classifiers, we and linguistic features can distinguish AI-generated phishing emails achieve a classification accuracy of 96%, with XGBoost emergfrom legitimate ones when applied to machine learning classifiers? ing as the best-performing model. This approach highlights the By systematically generating 63 AI-based phishing emails using linguistic elements, such as imperative verbs and clause density, simple text prompts and testing them across major webmail providers, that most effectively distinguish AI-generated phishing emails this study demonstrates the vulnerabilities of existing detection mech- from legitimate messages. By prioritising interpretability, our anisms. The findings reveal significant disparities: Yahoo flagged 90% method offers a transparent alternative to black-box LLM-based of these emails as spam, Gmail showed moderate efficiency, and Mi- detectors, shedding light on the stylistic markers driving classicrosoft Outlook4 flagged only 4%. Tests with AI-generated legitimate fication. emails further exposed provider-specific inconsistencies. Yahoo fre- 4. Publicly Available Dataset. To support further research, we requently over-blocked messages, Gmail flagged legitimate emails from lease our dataset of AI-generated phishing and legitimate emails Outlook, and Outlook remained highly permissive overall. These results on Kaggle, offering a current, high-quality dataset for ongoing underscore the pressing need",
+        "citation_id": "A2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.18321186304092407,
+        "similarity": 0.8167881369590759,
+        "text": "Expert Systems With Applications 276 (2025) 127044 Contents lists available at ScienceDirect Expert Systems With Applications journal homepage: www.elsevier.com/locate/eswa Evaluating spam filters and Stylometric Detection of AI-generated phishing emails Chidimma Opara ∗, Paolo Modesti , Lewis Golightly Department of Computing and Games, Teesside University, TS1 3BX, Middlesbrough, UK A R T I C L E I N F O A B S T R A C T Keywords: The advanced architecture of Large Language Models (LLMs) has revolutionised natural language processing, AI-generated phishing email enabling the creation of text that convincingly mimics legitimate human communication, including phishing Phishing detection emails. As AI-generated phishing emails become increasingly sophisticated, a critical question arises: How Stylometric analysis effectively can current email systems and detection mechanisms identify these threats? This study addresses Large Language Models (LLMs) this issue by analysing 63 AI-generated phishing emails created using GPT-4o. It evaluates the effectiveness of Machine learning major email services, Gmail, Outlook, and Yahoo, in filtering these malicious communications. The findingsCybersecurity reveal that Gmail and Outlook allowed more AI-generated phishing emails to bypass their filters compared to Yahoo, highlighting vulnerabilities in existing email filtering systems. To mitigate these challenges, we applied 60 stylometric features across four machine learning models: Logistic Regression, Support Vector Machine, Random Forest, and XGBoost. Among these, XGBoost demonstrated superior performance, achieving 96% accuracy",
+        "citation_id": "A3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper A, Section Multiple sections: 4.1.2. Email themes experiment aimed to simulate natural human behaviour and assess | 5.3. Machine learning results, p. 13",
+        "section": "Multiple sections: 4.1.2. Email themes experiment aimed to simulate natural human behaviour and assess | 5.3. Machine learning results",
+        "page_start": 13,
+        "page_end": 13,
+        "distance": 0.19576424360275269,
+        "similarity": 0.8042357563972473,
+        "text": "patterns of phishing attacks, using simpler the right balance is challenging: providers must maintain stringent but equally persuasive language. security without excessively filtering out legitimate communications. Understanding these trade-offs is key to designing more refined and 5.2. Spam filter performance user-centric spam filters. This highlights the need for balanced, informed detection strategies This section details the performance of major email service incorporating stylometric insights. providers (Gmail, Outlook, Yahoo) when handling AI-generated phishing and legitimate emails. 5.3. Machine learning results As shown in Table 4, from the 63 phishing emails sent from the Gmail account, 4 were flagged as spam before delivery. These included This section presents a detailed analysis of the results from four ma2 emails of intermediate sophistication, 1 basic and 1 advanced. Out of chine learning algorithms applied to 60 stylometric features extracted the 63 emails sent from the Gmail account, 59 were successfully delivfrom AI-generated phishing and legitimate emails. ered to the controlled accounts. Specifically, Gmail had 51 successful Table 6 summarises the accuracy, precision, recall, F1-score, and deliveries, resulting in a bypass rate of 86.44% across various themes. AUC score for each of the four machine learning algorithms. Yahoo’s spam filters proved the most stringent, allowing only 10.17% Table 7 summarises the confusion matrix values for each algorithm. of emails through, compared to Outlook’s 96.61% bypass",
+        "citation_id": "A4"
+      }
+    ],
+    "B": [
+      {
+        "rank": 1,
+        "source_ref": "Paper B, Section 1 Introduction, p. 2",
+        "section": "1 Introduction",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.24926483631134033,
+        "similarity": 0.7507351636886597,
+        "text": "the ROC performance is highly dependent on model architecture, especially curve stays above 0.96 in every oﬀ-diagonal cell, isolating the when evaluated across previously unseen domains or generators failure mode as a threshold-calibration phenomenon rather (Borile and Abrate, 2025). than a loss of discriminative information. To our knowledge, This study examines the cross-model transferability this decomposition has not been reported in the context of of stylometric phishing detectors. The task is framed as stylometric phishing detection. authorship attribution within the phishing category: both • Identiﬁcation of stable and model-speciﬁc stylometric training and evaluation samples consist of phishing emails, features. A SHAP analysis identiﬁes two features that remain and the classiﬁer distinguishes human-written phishing from in the top ﬁve across all three generators (politeness density LLM-generated phishing, rather than diﬀerentiating phishing and type-token ratio) and three that are speciﬁc to the from legitimate communication. Four research questions open-weight Llama (verb ratio, ﬁrst-person pronoun ratio, are formulated: and sentence length), providing actionable guidance for detector design. • RQ1. To what extent do stylometric detectors trained on • An operationally deployable baseline. An aggregated-pool phishing generated by one LLM generalize to phishing detector trained on the union of all three LLMs reaches F1 generated by other LLMs? = 0.997 on each individual generator, oﬀering a concrete • RQ2. Is any observed gap attributable",
+        "citation_id": "B1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper B, Section 5.2 Comparison with prior work on, p. 15",
+        "section": "5.2 Comparison with prior work on",
+        "page_start": 15,
+        "page_end": 15,
+        "distance": 0.26329559087753296,
+        "similarity": 0.736704409122467,
+        "text": "can be trained detectors targeting emails generated by large language models once and deployed indeﬁnitely is no longer tenable. Future (LLMs). A balanced dataset of 9,986 emails was assembled, research should evaluate stylometric and neural detectors against a comprising human phishing emails from ﬁve public sources broader and continuously updated panel of generators, including (selected from an initial pool of six, with lingspam excluded Mistral Large, Gemini, frontier reasoning models, and locally due to length-distribution considerations) and phishing emails ﬁne-tuned LLMs accessible to adversaries. A logical extension generated by GPT-4.1, DeepSeek 3.2, and Llama 3.3 70B. of the present study is the development of a continuously Seventeen stylometric features were extracted, and two classiﬁer maintained transferability benchmark in which generator panels families were assessed under ﬁve experimental conditions: intra- are updated quarterly. model, cross-model, threshold-recalibrated, cross-dataset, and The second trend is the transition from text-only to multimodal aggregated-pool settings. and multi-turn phishing. Voice cloning, deepfake video, and The primary empirical ﬁnding is that the cross-model agentic phishing campaigns that adapt content in response to transferability gap observed in stylometric phishing detectors, victim behavior represent emerging threats that extend beyond although substantial under the default decision threshold (28.0 static email detection. The stylometric framework developed in this percentage points in F1), is mainly attributable to threshold study serves as a baseline",
+        "citation_id": "B2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper B, Section 5.2 Comparison with prior work on, p. 15",
+        "section": "5.2 Comparison with prior work on",
+        "page_start": 15,
+        "page_end": 15,
+        "distance": 0.2648724913597107,
+        "similarity": 0.7351275086402893,
+        "text": "Koide et al. (2026) LLM-as-detector 1 (GPT-4) 99.70% acc. — — Chataut et al. (2024) LLM-as-detector 2 (GPT-3.5, GPT-4) GPT-4 best — — This study Stylometric (17 feats) + 3 (GPT-4.1, DeepSeek F1 = 0.95 to 0.97 (intra CV); ✓ ✓ XGBoost 3.2, Llama 3.3 70B) 0.957 (cross + calib.) Generators = number of distinct LLMs used to produce the phishing corpus. Cross-model = transferability across generators is evaluated. Calibration = the threshold-calibration component of the gap is isolated. a snapshot of LLM behavior at the time of generation. As API calibration rather than a loss of discriminative capability. The providers continuously update their models, absolute performance receiver operating characteristic curve area remained above 0.96 in metrics may shift with new releases. This risk is mitigated by all oﬀ-diagonal cases. Threshold recalibration using a 30% subset releasing the generation prompts, model identiﬁers, and generation of the target generator reduced the gap to 4.0 percentage points, parameters, which enable future replications to monitor drift over representing an 86% reduction. An aggregated-pool detector time. Fourth, the study focuses exclusively on email body text trained on the combined data from all three LLMs achieved an and does not incorporate header, URL, or attachment signals that F1 score of 0.997 on each individual generator. Politeness density operational ﬁlters typically use in combination. Therefore, the",
+        "citation_id": "B3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper B, Section 5.2 Comparison with prior work on, p. 14",
+        "section": "5.2 Comparison with prior work on",
+        "page_start": 14,
+        "page_end": 14,
+        "distance": 0.26740968227386475,
+        "similarity": 0.7325903177261353,
+        "text": "key areas. • If labeling is feasible, training on the combined phishing data First, the intra-model performance we obtain (F1 ≥0.95 under from multiple LLMs is recommended. An aggregated-pool cross-validation) is consistent with the headline results of prior detector achieved F1 = 0.997 across all three models in these work using a single generator: 96% accuracy in Opara et al. (2025) experiments, providing a robust baseline for deployment. and 99.70% in Koide et al. (2026). This study replicates, across three distinct generators (including the open-weight Llama 3.3 Regarding operational scope, the detector evaluated in this 70B), a ﬁnding previously established only within a single LLM. study distinguishes human-written from LLM-generated phishing, This replication constitutes a contribution by demonstrating that rather than diﬀerentiating phishing from legitimate email. It is intra-generator detectability of LLM phishing is not exclusive to intended to serve as a single signal within a defense-in-depth GPT-derived corpora. pipeline. This signal should be combined with conventional Second, no prior study in this line evaluates cross-model layers, including URL reputation, header analysis, and attachment transferability. In every cited work, the same generator (or LLM scanning. In this conﬁguration, the cost of misclassiﬁcation does family) is used to produce the phishing corpus and to evaluate the not impact legitimate senders. detector. Our 3 × 3 transferability matrix is, to our knowledge,",
+        "citation_id": "B4"
+      }
+    ]
+  }
+}

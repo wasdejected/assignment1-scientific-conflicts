@@ -1,0 +1,4 @@
+Assignment 1 – Engineering with Generative AI
+
+Git repository:
+https://github.com/wasdejected/assignment1-scientific-conflicts

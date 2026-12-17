@@ -1,0 +1,8 @@
+condition,pair,citations_checked,citations_supported,notes
+fixed_generic_top4,pair1,4,4,Paper A metrics and HAWK qualitative evaluation supported by cited pages
+fixed_generic_top4,pair2,4,4,Single-generator result and cross-model gap supported; recalibration nuance omitted from answer
+fixed_generic_top4,pair3,4,4,Headline effects and study settings supported; outcome measures not directly comparable
+section_aware_generic_top4,pair1,4,3,Final comparison treats match and player counts as a dataset-size contrast without explaining the different units
+section_aware_generic_top4,pair2,4,4,Single-versus-multi-generator scope claim supported
+section_aware_generic_top4,pair3,4,3,Final comparison says issues were self-selected; source supports familiar repositories and real issues, not self-selection
+TOTAL,all_primary_responses,24,22,22/24 fully supported on manual review; two references/statements require qualification

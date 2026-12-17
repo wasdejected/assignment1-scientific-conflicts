@@ -1,0 +1,67 @@
+{
+  "note": "These outputs were copied from the user's experiment outputs shared in this conversation. Section-aware response files were transcribed from the complete JSON text pasted by the user; Pair 3 section-aware retrieval was likewise transcribed from the pasted retrieval JSON. No response was regenerated here.",
+  "experiments": [
+    {
+      "id": "fixed_generic_top4",
+      "folder": "outputs/assignment2_fixed",
+      "pairs": [
+        "pair1",
+        "pair2",
+        "pair3"
+      ],
+      "settings": {
+        "chunking": "fixed",
+        "retrieval_profile": "generic",
+        "top_k_per_paper": 4
+      }
+    },
+    {
+      "id": "fixed_generic_top8_pair1",
+      "folder": "outputs/assignment2_fixed_top8",
+      "pairs": [
+        "pair1"
+      ],
+      "settings": {
+        "chunking": "fixed",
+        "retrieval_profile": "generic",
+        "top_k_per_paper": 8
+      }
+    },
+    {
+      "id": "focused_query_top4",
+      "folders": [
+        "outputs/assignment2_pair1_focused_query",
+        "outputs/assignment2_pair2_focused_query",
+        "outputs/assignment2_pair3_focused_query"
+      ],
+      "pairs": [
+        "pair1",
+        "pair2",
+        "pair3"
+      ],
+      "settings": {
+        "chunking": "fixed",
+        "top_k_per_paper": 4,
+        "retrieval_profiles": {
+          "pair1": "pair1_focused",
+          "pair2": "pair2_focused",
+          "pair3": "pair3_focused"
+        }
+      }
+    },
+    {
+      "id": "section_aware_generic_top4",
+      "folder": "outputs/assignment2_section_aware",
+      "pairs": [
+        "pair1",
+        "pair2",
+        "pair3"
+      ],
+      "settings": {
+        "chunking": "section_aware",
+        "retrieval_profile": "generic",
+        "top_k_per_paper": 4
+      }
+    }
+  ]
+}

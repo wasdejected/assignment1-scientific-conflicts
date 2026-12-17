@@ -1,0 +1,41 @@
+{
+  "conflicting_claim": "The two studies employ fundamentally different methodological approaches to cheat detection, with Paper A using a transformer model on a Counter-Strike 2 replay dataset and Paper B using an LSTM-based HAWK system on a separate replay-based dataset, making their results not directly comparable.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A applies a transformer architecture to a publicly released CS2 dataset of 795 matches, achieving an accuracy of 89.17% and an AUC of 93.36% on an unaugmented test set [Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1]. Paper B introduces the HAWK framework that leverages LSTM models on replay files from real‑world ranked matches, reporting an accuracy of 0.716 and related metrics on its Aimbot dataset [Paper B, Section B. Experimental Settings and Ground Truth, p. 11]. Consequently, the studies differ in both model design and data collection methodology, leading to a methodological disagreement between the two approaches [Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1][Paper B, Section B. Experimental Settings and Ground Truth, p. 11].",
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "pair1_focused",
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section Unsectioned text, p. 1",
+      "A2": "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "A3": "Paper A, Section V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+      "A4": "Paper A, Section A. Data collection, pp. 1–2",
+      "B1": "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+      "B2": "Paper B, Section B. Experimental Settings and Ground Truth, p. 11",
+      "B3": "Paper B, Section B. Experimental Settings and Ground Truth, p. 8",
+      "B4": "Paper B, Section VIII. RELATED WORKS, p. 14"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "Paper B, Section B. Experimental Settings and Ground Truth, p. 11",
+      "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "Paper B, Section B. Experimental Settings and Ground Truth, p. 11"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

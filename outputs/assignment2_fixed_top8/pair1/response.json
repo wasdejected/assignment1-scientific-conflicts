@@ -1,0 +1,56 @@
+{
+  "conflicting_claim": "Paper A reports high cheat detection performance using a transformer model trained on Counter-Strike 2 gameplay data, while Paper B presents a server‑side anti‑cheat framework evaluated on CS:GO with different feature designs and datasets, leading to a mismatch in the studied game and data scope.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A achieved an accuracy of 89.17% and an AUC of 93.36% using a transformer model on a CS2 dataset of 795 matches [Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1]. Paper B reports that HAWK attains high detection recall and acceptable accuracy on large real‑world CS:GO datasets using structured and temporal features [Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2]. Consequently, the two studies address different games and data collections, resulting in a scope mismatch between their anti‑cheat evaluations [Paper A, Section A. Data collection, p. 1] [Paper B, Section Unsectioned text, p. 1].",
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 8,
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section Unsectioned text, p. 1",
+      "A2": "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "A3": "Paper A, Section V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+      "A4": "Paper A, Section Multiple sections: REFERENCES | V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+      "A5": "Paper A, Section A. Data collection, p. 1",
+      "A6": "Paper A, Section Multiple sections: 2 TEST METRICS | REFERENCES, pp. 3–4",
+      "A7": "Paper A, Section A. Data collection, pp. 1–2",
+      "A8": "Paper A, Section A. Data collection, p. 1",
+      "B1": "Paper B, Section Unsectioned text, p. 1",
+      "B2": "Paper B, Section Multiple sections: Unsectioned text | I. INTRODUCTION, p. 1",
+      "B3": "Paper B, Section C. Replay System and Replay File, p. 3",
+      "B4": "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+      "B5": "Paper B, Section VIII. RELATED WORKS, p. 14",
+      "B6": "Paper B, Section VIII. RELATED WORKS, pp. 15–16",
+      "B7": "Paper B, Section VIII. RELATED WORKS, p. 15",
+      "B8": "Paper B, Section C. Replay System and Replay File, pp. 3–4"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+      "Paper A, Section A. Data collection, p. 1",
+      "Paper B, Section Unsectioned text, p. 1"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

@@ -1,0 +1,32 @@
+You are comparing two scientific papers for a university assignment. Identify the main substantive tension, disagreement, or difference in scope between them. Do not force a direct contradiction when one paper extends, qualifies, or evaluates a narrower condition than the other. A difference in findings is not automatically a contradiction when the studies use different settings, datasets, populations, methods, or outcome measures.
+
+Use only the retrieved full-text passages below. The passages may omit important context, so state only what the retrieved evidence supports. Compare the research question, study setting, dataset or participants, methods, outcome definitions, evaluation conditions, reported results, and limitations when these are present. Do not treat different metrics or non-matching datasets as directly interchangeable. Do not invent facts or rely on outside knowledge.
+
+Choose exactly one conflict_type from: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information. Use the dominant explanation for the tension:
+- contradictory_results: the papers test substantially comparable conditions and report incompatible findings.
+- methodological_disagreement: the key difference is in research design, data collection, features, model or intervention, evaluation protocol, or outcome measurement, making the findings methodologically non-equivalent.
+- replication_failure: one study attempts to reproduce an earlier result and does not reproduce it.
+- definition_scope_mismatch: the papers study materially different populations, tasks, constructs, or scopes, so a claim from one does not automatically generalize to the other.
+- effect_size_disagreement: comparable studies find the same direction of effect but materially different magnitudes.
+- outdated_information: the disagreement is best explained by a later state of the technology, evidence, or environment.
+Do not choose contradictory_results merely because the numerical results differ when the studies are not directly comparable.
+
+Return only valid JSON with exactly these keys: conflicting_claim, conflict_type, explanation. The explanation must contain exactly 3 complete prose sentences in one paragraph. Do not use bullets, numbering, headings, or a list. Follow this sentence structure:
+1. Sentence 1: state the relevant finding, method, or scope of Paper A and cite at least one Paper A passage.
+2. Sentence 2: state the relevant finding, method, or scope of Paper B and cite at least one Paper B passage.
+3. Sentence 3: explain the comparison or tension and cite at least one Paper A passage AND at least one Paper B passage, because this is an inference drawn from both studies.
+
+CRITICAL CITATION RULE: EVERY sentence must contain its citation ID immediately before the final punctuation. This includes comparative, inferential, concluding, and transition sentences (for example, sentences beginning with "Consequently", "Therefore", or "This means"). Do not add a separate uncited concluding sentence. If a comparison cannot be supported by retrieved passages from both papers, state that the available evidence is insufficient and cite the relevant passages; do not make an unsupported inference.
+
+Cite passages ONLY with the short citation IDs shown after CITATION ID, such as [A1] or [B2]. Copy the ID exactly. Do not reproduce or rewrite the longer source details. Do not invent IDs or cite a passage that does not support the sentence. Put citations before punctuation, like this: "Paper A reports this result [A1]." Make sure the third sentence contains both an [A#] and a [B#] citation.
+
+Pair domain: {{PAIR_DOMAIN}}
+Research question: {{RESEARCH_QUESTION}}
+
+Paper A: {{PAPER_A_TITLE}}
+Retrieved passages from Paper A:
+{{PAPER_A_PASSAGES}}
+
+Paper B: {{PAPER_B_TITLE}}
+Retrieved passages from Paper B:
+{{PAPER_B_PASSAGES}}

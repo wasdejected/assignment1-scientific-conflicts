@@ -1,5 +1,5 @@
 {
-  "review_basis": "These notes are an AI-assisted first review of the six Groq responses against the gold labels and supplied abstracts. The conflict-type matches are calculated automatically. The main-claim judgements and 1-5 explanation scores are subjective, so the author should check them against the saved responses before submission.",
+  "review_basis": "AI-assisted qualitative review cross-checked against all six saved Assignment 1 Groq response JSONs, the corresponding gold-label JSON files, and the Assignment 1 result CSV. The claim_match notes, conflict-type comparisons and explanation-score entries were checked for consistency with those saved artifacts. Explanation scores remain qualitative reviewer judgments (not automated metrics); the file transparently records AI assistance and should be treated as an assisted evaluation rather than an independent human-rating study.",
   "ratings": [
     {
       "pair": "pair1",

@@ -1,0 +1,41 @@
+{
+  "conflicting_claim": "Paper A reports high cheat detection performance on Counter-Strike 2 using a transformer model, while Paper B reports its HAWK framework’s performance on Counter-Strike: Global Offensive with different metrics and a much larger dataset",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A achieved an accuracy of 89.17% and an AUC of 93.36% on a labelled dataset of 795 Counter-Strike 2 matches using a transformer-based model [Paper A, Section Unsectioned text, p. 1]. Paper B evaluated its HAWK framework on Counter-Strike: Global Offensive with a dataset of over 56,000 players, reporting up to 84% recall and 80% accuracy for detecting aimbots and wallhacks [Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2]. The two studies therefore differ in game title, dataset size, and evaluation metrics, indicating a scope mismatch rather than a direct methodological or result contradiction [Paper A, Section A. Data collection, p. 1][Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2].",
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "chunking_method": "section_aware",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "generic",
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section Unsectioned text, p. 1",
+      "A2": "Paper A, Section 2 TEST METRICS, p. 4",
+      "A3": "Paper A, Section Unsectioned text, p. 1",
+      "A4": "Paper A, Section A. Data collection, p. 1",
+      "B1": "Paper B, Section I. INTRODUCTION, p. 1",
+      "B2": "Paper B, Section Unsectioned text, p. 1",
+      "B3": "Paper B, Section II. BACKGROUND, p. 2",
+      "B4": "Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section Unsectioned text, p. 1",
+      "Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2",
+      "Paper A, Section A. Data collection, p. 1",
+      "Paper B, Section A. Server-Side and Client-Side Anti-Cheat, p. 2"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}

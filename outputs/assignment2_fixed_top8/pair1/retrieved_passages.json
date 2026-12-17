@@ -1,0 +1,194 @@
+{
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "domain": "computer science / video-game security / anti-cheat",
+  "research_question": "How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 8,
+  "retrieval_queries": {
+    "A": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions.",
+    "B": "Research question: How effectively can data-driven anti-cheat systems identify cheating from gameplay data in first-person-shooter games?\nPaper: Identify As A Human Does: A Pathfinder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions."
+  },
+  "passages": {
+    "A": [
+      {
+        "rank": 1,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.17109668254852295,
+        "similarity": 0.828903317451477,
+        "text": "AntiCheatPT: A Transformer-Based Approach to Cheat Detection in Competitive Computer Games 1st Mille Mei Zhen Loo 2nd Gert Luˆzkov 3rd Paolo Burelli The IT-University of Copenhagen The IT-University of Copenhagen brAIn lab - Culture, Play and AI Section Copenhagen, Denmark Copenhagen, Denmark The IT-University of Copenhagen milo@itu.dk gelu@itu.dk Copenhagen, Denmark pabu@itu.dk Abstract—Cheating in online video games compromises the hyperparameters, or preprocessing steps are disclosed, thereby integrity of gaming experiences. Anti-cheat systems, such as VAC making it impossible to assess and reproduce their results [9]. (Valve Anti-Cheat), face significant challenges in keeping pace The combination of limited data access and closed-source with evolving cheating methods without imposing invasive meapractices hinder the ability to build on prior research. This sures on users’ systems. This paper presents AntiCheatPT 256, paper seeks to address that gap by developing and releasing2025 a transformer-based machine learning model designed to detect cheating behaviour in Counter-Strike 2 using gameplay data. a public labelled dataset and a transformer-based model for To support this, we introduce and publicly release CS2CD: cheat detection using data extracted from CS2 gameplay. A labelled dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved",
+        "citation_id": "A1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+        "section": "Multiple sections: Unsectioned text | A. Data collection",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.3058359622955322,
+        "similarity": 0.6941640377044678,
+        "text": "dataset of 795 matches. Using this dataset, 90,707Aug context windows were created and subsequently augmented to II. DATASET address class imbalance. The transformer model, trained on 8 The Counter-Strike 2 (CS2) game was chosen due to its these windows, achieved an accuracy of 89.17% and an AUC of 93.36% on an unaugmented test set. This approach emphasizes widespread cheating problem and a feature allowing players reproducibility and real-world applicability, offering a robust to download match replays in the form of DEM files. This baseline for future research in data-driven cheat detection. contains detailed records of player actions, movement, and Index Terms—machine learning, cheat detection, online video interactions during matches, enabling in-depth analysis of game, dataset, transformer player behaviour. The existence of these files provided a[cs.AI] unique opportunity to build a labelled dataset for training and I. INTRODUCTION evaluating machine learning models for cheat detection. Despite the success of online games, such as Counter-Strike A. Data collection 2 (CS2), many games suffer from malicious parties that reduce the enjoyment of honest players seeking a challenge. Games While the log data for CS2 is not publicly available by using Valve Anti-Cheat (VAC), such as Counter-Strike 2 and default, we based the data collection on the data available Team Fortress 2, are especially under scrutiny due to the poor from the match sharing",
+        "citation_id": "A2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper A, Section V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+        "section": "V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre",
+        "page_start": 4,
+        "page_end": 4,
+        "distance": 0.33420830965042114,
+        "similarity": 0.6657916903495789,
+        "text": "gap by offering a com- Available: https://github.com/LaihoE/demoparser [12] H. Dunham, “Cheat Detection using Machine Learning within Counterprehensive, labelled resource for the research community. In Strike: Global Offensive,” Master’s thesis, College of Wooster, 2020. total, the dataset contains 317 matches with manually labelled cheaters and 478 matches, with no VAC banned players present. Although a fully manually labelled dataset would be ideal, the process of manually labelling cheaters remains timeconsuming. Additionally, a machine learning solution using the transformer architecture was proposed, performing similarly to",
+        "citation_id": "A3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper A, Section Multiple sections: REFERENCES | V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+        "section": "Multiple sections: REFERENCES | V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre",
+        "page_start": 4,
+        "page_end": 4,
+        "distance": 0.35630422830581665,
+        "similarity": 0.6436957716941833,
+        "text": "probability. However, on online games,” Ph.D. dissertation, Ume˚a University, May average, the probability that a cheater is cheating is higher 2020. [Online]. Available: https://www.diva-portal.org/smash/get/diva2: than that of the non cheating player. 1431282/FULLTEXT01.pdf [8] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Finally, using an RTX6000 48GB GPU, the training time Gomez, L. Kaiser, and I. Polosukhin, “Attention Is All You Need,” of 4 epochs was ∼40 min and the test time was 42.45 s for 2023. [Online]. Available: https://arxiv.org/abs/1706.03762 12675 data points resulting in an inference time of 3.35 ms [9] J. Tao, Y. Xiong, S. Zhao, Y. Xu, J. Lin, R. Wu, and C. Fan, “XAI-Driven Explainable Multi-view Game Cheating Detection,” IEEE, 2020. per data point. [10] ESL Gaming Online, “csstats.” [Online]. Available: https://csstats.gg/ [11] LaihoE, J.-E. Nitschke, Daniel Saewitz, Snek (Jovvik), Daniyil V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre Junior, Renato Lochetti, Leon (Lol3rrr), Eric Reinke, SeoGeonhyuk, To address the lack of publicly available CS2 cheating austinio7116, and Benjamin Rauh, “DemoParser2,” Sep. 2024. [Online]. datasets, this work fills a critical gap by offering a com- Available: https://github.com/LaihoE/demoparser [12] H. Dunham, “Cheat Detection using Machine Learning within Counterprehensive, labelled resource for the research community. In Strike: Global Offensive,” Master’s thesis, College of Wooster, 2020. total, the dataset contains 317 matches with",
+        "citation_id": "A4"
+      },
+      {
+        "rank": 5,
+        "source_ref": "Paper A, Section A. Data collection, p. 1",
+        "section": "A. Data collection",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.3660363554954529,
+        "similarity": 0.6339636445045471,
+        "text": "CS2 is not publicly available by using Valve Anti-Cheat (VAC), such as Counter-Strike 2 and default, we based the data collection on the data available Team Fortress 2, are especially under scrutiny due to the poor from the match sharing service csstats.gg. performance of the anti-cheat measures. Furthermore, the low This site allows participants to upload their matches and prices of cheats that can bypass VAC make cheating very displays the 50 most recent matches. Furthermore, the page accessible [1]. indicates whether a user participating in a match had been VAC-banned [10]. This information was used to create a script The design of VAC, like that of many other anti-cheats, is that scanned the site for publicly available match sharing intentionally obscure, despite security concerns [2]. Due to the codes, which can be used to download DEM files from Valve closed nature of commercial anti-cheat systems, academic reservers. The match sharing code, names of the VAC-banned search in cheat detection and open-source alternatives remains users, and other match information were saved to a CSV file.arXiv:2508.06348v1 limited. Although machine learning has been applied in this This file was used to select a balanced set of matches with field, such research is often constrained by the availability of respect to the played map type. Unfortunately, this was not data [3]–[7]. This scarcity",
+        "citation_id": "A5"
+      },
+      {
+        "rank": 6,
+        "source_ref": "Paper A, Section Multiple sections: 2 TEST METRICS | REFERENCES, pp. 3–4",
+        "section": "Multiple sections: 2 TEST METRICS | REFERENCES",
+        "page_start": 3,
+        "page_end": 4,
+        "distance": 0.37702393531799316,
+        "similarity": 0.6229760646820068,
+        "text": "and an 3The context windows and further documentation are available at: https: //www.doi.org/10.57967/hf/5656 4The model is available at: https://www.doi.org/10.57967/hf/5653 other models in the field, whilst being a fraction of the size of similar transformer models. All code and model weights are open-source, highlighting the reproducibility of this project as opposed to other projects using machine learning for cheat detection in video games. An area of development for the AntiCheatPT model is increasing the context window size while not overfitting to the training data, as that would increase the probability of cheating happening within a given context window. Overall, this projects shows that an open-source reproFig. 1. Confusion matrix Fig. 2. ROC ducible method for behavioural cheat detection can be feasible for game companies that avoid developing kernel-level anticheats, such as Valve. This effectively shows that hardwarelevel cheats can be discovered through the use of a server-side machine learning anti-cheat system. REFERENCES [1] S. Collins, A. Poulopoulos, M. Muench, and T. Chothia, “Anti-Cheat: Attacks and the Effectiveness of Client-Side Defences,” in Proceedings of the 2024 Workshop on Research on Offensive and Defensive Techniques in the Context of Man At The End (MATE) Attacks, ser. Fig. 3. Cheating probability of kills for a cheater and non cheater CheckMATE ’24. New York, NY, USA: Association for Computing Machinery, 2024, pp. 30–43, event-place: Salt",
+        "citation_id": "A6"
+      },
+      {
+        "rank": 7,
+        "source_ref": "Paper A, Section A. Data collection, pp. 1–2",
+        "section": "A. Data collection",
+        "page_start": 1,
+        "page_end": 2,
+        "distance": 0.3930698037147522,
+        "similarity": 0.6069301962852478,
+        "text": "50) of the data nor does it provide access to the code and data used. Although the authors reference the original “Attention Is All You Need” 1Code regarding the data collection is available at: https://github.com/ paper [8] as a basis for their model, no concrete architecture, Pinkvinus/CS2 demo scraper without VAC-banned players present, the precision of the non- dataset is 48.9 GB and is published as the CS2CD dataset, cheater label was 97. 2%. Taking a subsample (n = 50) of short for Counter-Strike 2 Cheat Detection, on huggingface2. the set with at least one VAC-banned player showed that the III. CHEAT DETECTION USING TRANSFORMERSprecision of the VAC-ban in detecting cheaters was 92.6% with a recall of 24.7%. Due to the poor metrics observed for this A. Context windows subset, all 317 DEM files containing at least one VAC-banned The data used as input for the transformer models in this paplayer were manually reviewed. The criteria for a player being per is segmented into multivariate time series blocks (context labelled a cheater are that there was evidence of cheating windows), containing a sequence of tick vectors, where each beyond a reasonable doubt. This implies that, in the scenario tick vector is comprised of specific data points from a match where a player was performing well but did not display any",
+        "citation_id": "A7"
+      },
+      {
+        "rank": 8,
+        "source_ref": "Paper A, Section A. Data collection, p. 1",
+        "section": "A. Data collection",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.4073449373245239,
+        "similarity": 0.5926550626754761,
+        "text": "been applied in this This file was used to select a balanced set of matches with field, such research is often constrained by the availability of respect to the played map type. Unfortunately, this was not data [3]–[7]. This scarcity of data poses a significant challenge, possible for matches where VAC-banned users were present, particularly for data-intensive deep learning models. as there was a tendency for cheaters to prefer some maps over To the best of our knowledge, there exists only one pubothers. Hence, the data collection resulted in 795 matches, with lished paper that applies transformer models to behaviour 317 having at least one VAC-banned player and 478 having based cheat detection in video games. The reported results no VAC-banned players1. seem promising, inferring that transformers can be effective in identifying patterns in player behaviour with an accuracy B. Data labelling of 96.94% and an AUC of 98.36%. Unfortunately, this paper The integrity of the labelling system is critical for the quality does not go into any architectural or implementation detail, of the dataset. Taking a subsample (n = 50) of the data nor does it provide access to the code and data used. Although the authors reference the original “Attention Is All You Need” 1Code regarding the data collection is available at: https://github.com/ paper [8] as a basis",
+        "citation_id": "A8"
+      }
+    ],
+    "B": [
+      {
+        "rank": 1,
+        "source_ref": "Paper B, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.23885726928710938,
+        "similarity": 0.7611427307128906,
+        "text": "IEEE TRANSACTIONS ON INFORMATION FORENSICS AND SECURITY, VOL. X, NO. Y, NOVEMBER 2025 1 Identify As A Human Does: A Pathﬁnder of Next-Generation Anti-Cheat Framework for First-Person Shooter Games Jiayi Zhang , Chenxin Sun , Yue Gu , Qingyu Zhang , Jiayi Lin , Xiaojiang Du , Fellow, IEEE, and Chenxiong Qian , Member, IEEE Abstract—The gaming industry has experienced substantial The most prevalent forms of cheating involve the use of growth, but cheating in online games poses a signiﬁcant threat aimbots to aid aiming and wallhacks to reveal opponents’ to the integrity of the gaming experience. Cheating, particularly positions, thus compromising game integrity [4], [5], [6]. in ﬁrst-person shooter (FPS) games, can lead to substantial Realizing the critical importance of game security [7], losses for the game industry. Existing anti-cheat solutions have limitations, such as client-side hardware constraints, security both academia and industry have proposed many anti-cheats risks, server-side unreliable methods, and both-sides suffer from solutions, applied either on the client side [6], [8], [9] or server a lack of comprehensive real-world datasets. To address these side [10], [11], [12], [13]. However, current solutions have the2025 limitations, the paper proposes HAWK, a server-side FPS anti- following limitations. cheat framework for the popular game CS:GO. HAWK utilizes Client-side solutions face hardware constraints, security and machine learning techniques to mimic human",
+        "citation_id": "B1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper B, Section Multiple sections: Unsectioned text | I. INTRODUCTION, p. 1",
+        "section": "Multiple sections: Unsectioned text | I. INTRODUCTION",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.24723702669143677,
+        "similarity": 0.7527629733085632,
+        "text": "for system instability and privacy breaches. And most client-side works rely on I. INTRODUCTION concurrent surveillance [9], [8] leading to increased clientHE gaming industry has experienced substantial growth side overheads, or frequent patching to counter varying cheat recently, with the global games market generating $187.7 signatures [16], [17], [18], [6], which requires extra engineer- T billion in 2024 and projected to generate $213.3 billion ing efforts and is considered to be less effective [13] since by 2027 [1]. However, cheating in online games poses a it only identiﬁes known and deprecated cheats. Importantly, signiﬁcant threat to the integrity of gaming experiences and client-side data and decision results are unreliable and easily disrupts gameplay balance. In 2023 alone, cheating led to an tampered with [27], [28], [29], [13]. Thus, the industry has estimated $29 billion losses, with 78% of players discouraged shifted towards server-side anti-cheat solutions [27], [28]. from playing due to cheating [2]. In particular, ﬁrst-person However, existing server-side solutions use basic features shooter (FPS) games, which account for 20.9% of total game and have low recall and accuracy. For instance, previous works sales [3], are particularly targeted by cheat developers because [10], [11], [13], [30], [31] use naive features like winning their stringent latency requirements make key computations on rates, playtime, or count shots on an invisible bait which",
+        "citation_id": "B2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper B, Section C. Replay System and Replay File, p. 3",
+        "section": "C. Replay System and Replay File",
+        "page_start": 3,
+        "page_end": 3,
+        "distance": 0.25232404470443726,
+        "similarity": 0.7476759552955627,
+        "text": "a player’s account, a ban should not be issued solely based on an algorithmic verdict. It is imperative to provide substantial evidence before initiating suchA. Fact Observations an action. Hence, the ﬁnal verdict requires GMs’ veriﬁcation Although the anti-cheat tasks are still challenging for auto avoid false bans. This step is to display the entire process tomation systems in FPS games, the illegal activities are from data collection to the ban. identiﬁable for seasoned human players [41]. Therefore, by 4 Archiving and data updates. Upon the afﬁrmation of harnessing such inspiration, we discovered three observations cheating, the relevant demos are added to the banned databases that human experts always focus on to identify cheaters. and ready for retraining that may introduce novel patterns. Observation 1 (OBS.1). Review a player’s point-ofview (POV). 1. Preprocessing 2. HAWK Deployment (Section 5) 3. GM Verification HAWK’s Detection Result Parse Unprocessed Demo Data Logs Temporal Data Structured Data Akin to watching a player’s game replay unfold over time, this GM Verify Suspects review process involves analyzing various in-game behaviors, Feature(SectionExtraction4) REVPOV EXSPC REVSTATS Issue Bans such as aim and shot, positioning and movement, and the Annotation MVIN 4. Archiving and Data UpdatesDemo in-game economy management and props utilization. These Cheater DB Demo Temporal Data Structured Data HAWK’s Detection Result Demo behaviors can provide temporal insights",
+        "citation_id": "B3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+        "section": "Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat",
+        "page_start": 2,
+        "page_end": 2,
+        "distance": 0.2689046263694763,
+        "similarity": 0.7310953736305237,
+        "text": "evaluations with strong performance. occurrence of false positives. HAWK achieves high detection • Open-source HAWK and dataset2 for future research. recall and acceptable accuracy in large real-world data sets with varying levels of sophistication of cheating. Table I listed II. BACKGROUND the comparison between HAWK and other detection methods. The section introduces anti-cheat, cheating techniques, the The key innovation of HAWK lies in its ability to mimic current state of cheating, and the replay design in FPS games. how human experts identify cheaters by focusing on three dimensions: analyzing the player’s point of view, statistically A. Server-Side and Client-Side Anti-Cheat evaluating the player’s performance, and assessing the player’s gaming sense and performance consistency. Building on these Client-side anti-cheats focus on data, process, and hardware dimensions, we design structured and temporal features that protection [9], [8], or detection by examining the existing precisely describe player behaviors. These features are selected cheats’ signatures [16], [17] or classifying through aiming befrom hundreds of candidates to ensure that they effectively havior [6]. Yet, attackers can bypass it with higher privileges, represent diverse behavioral patterns. HAWK replicates the by snifﬁng the detection report through side-channel attack human identiﬁcation process by leveraging machine learning [37] and altering them in the transport layer, or by changing techniques, including Long Short-Term Memory (LSTM) with the program’s signature [38].",
+        "citation_id": "B4"
+      },
+      {
+        "rank": 5,
+        "source_ref": "Paper B, Section VIII. RELATED WORKS, p. 14",
+        "section": "VIII. RELATED WORKS",
+        "page_start": 14,
+        "page_end": 14,
+        "distance": 0.3116322159767151,
+        "similarity": 0.6883677840232849,
+        "text": "dataset as discussed in Section V-B. CUPID [68] IX. CONCLUSION is a matchmaking design to optimize the user’s gameplay We proposed an FPS games’ server-side anti-cheat frameexperience. In terms of anti-cheat, it may be modiﬁed to work HAWK, drawing inspiration from how humans idenarrange cheaters within the same match so that they would tify cheaters. With promising experimental results, we have not appear in the normal matches. However, its applicability demonstrated HAWK’s real-world effectiveness, efﬁciency, and remains unknown since it does not target identifying cheaters. robustness in identifying cheaters in a modern FPS game. Client-side anti-cheats. BotScreen [6], the latest aimbot Ultimately, we hope HAWK can be a pathﬁnder for nextdetector, uses SGX to securely store and run its detection generation FPS anti-cheat, providing a valuable dataset and model with temporal aiming features. It constructs its dataset a reference for the follow-up research. using a self-setup server with 14 players in Deathmatch (gameplay is different from Rank) and evaluates with the deprecated open-source aimbot Osiris [69]. This setup may ACKNOWLEDGMENTS not accurately reﬂect performance against more sophisticated cheats or common cheating scenarios [70], [71], leaving its We thank 5EPlay for sharing and labeling the dataset. We real-world functionality unclear. It is also troubled by the appreciate Associate Editor Prof. Abderrahim Benslimane for deprecated TEE constraint [14], [15]. Invisibility Cloak [8]",
+        "citation_id": "B5"
+      },
+      {
+        "rank": 6,
+        "source_ref": "Paper B, Section VIII. RELATED WORKS, pp. 15–16",
+        "section": "VIII. RELATED WORKS",
+        "page_start": 15,
+        "page_end": 16,
+        "distance": 0.3400551676750183,
+        "similarity": 0.6599448323249817,
+        "text": "approaches to cheating in video games,” Master’s thesis, NTNU, 2017. attention-based neural machine translation,” 2015. [20] A. Maario, V. K. Shukla, A. Ambikapathy, and P. Sharma, “Redeﬁning [45] S. Haykin, Neural networks: a comprehensive foundation. USA: the risks of kernel-level anti-cheat in online gaming,” in 2021 8th Prentice Hall PTR, 1994. International Conference on Signal Processing and Integrated Networks [46] J. S. Cramer, “The origins of logistic regression,” Tinbergen Institute, (SPIN). Noida, India: IEEE, 2021, pp. 676–680. Tinbergen Institute Discussion Papers 02-119/4, 2002. IEEE TRANSACTIONS ON INFORMATION FORENSICS AND SECURITY, VOL. X, NO. Y, NOVEMBER 2025 16 [47] L. Breiman, “Random forests,” Machine learning, vol. 45, pp. 5–32, [71] m2qchqo110, “The Most Hilarious Complaints We’ve Heard About 2001. PUBG Aimbot,” https://medium.com/@p5hvlpr124/the-most-hilarious [48] C. Cortes and V. Vapnik, “Support-vector networks,” Machine learning, -complaints-weve-heard-about-pubg-aimbot-b596bbcb1ce5, August vol. 20, pp. 273–297, 1995. 2019, Accessed: 2024-06-13. [49] K. P. Murphy et al., “Naive bayes classiﬁers,” University of British [72] J. N. Silva, “Towards automated server-side video game cheat detection,” Columbia, vol. 18, no. 60, pp. 1–8, 2006. https://repositorio-aberto.up.pt/bitstream/10216/142935/2/572983.pdf, [50] G. H. John and P. Langley, “Estimating continuous distributions in July 2022. bayesian classiﬁers,” in Proceedings of the Eleventh Conference on [73] S. Lehtonen et al., “Comparative study of anti-cheat methods in video Uncertainty in Artiﬁcial Intelligence, ser. UAI’95. San Francisco, CA, games,” University of Helsinki,",
+        "citation_id": "B6"
+      },
+      {
+        "rank": 7,
+        "source_ref": "Paper B, Section VIII. RELATED WORKS, p. 15",
+        "section": "VIII. RELATED WORKS",
+        "page_start": 15,
+        "page_end": 15,
+        "distance": 0.3539540767669678,
+        "similarity": 0.6460459232330322,
+        "text": "in fps Conference on Computer and Communications Security, ser. CCS ’20. game,” in Proceedings of the 18th Asia Paciﬁc Symposium on Intelligent New York, NY, USA: Association for Computing Machinery, 2020, p. and Evolutionary Systems-Volume 2. Springer, 2015, pp. 479–491. 987–1000. [Online]. Available: https://doi.org/10.1145/3372297.341789 [32] JARVIS THE NPC, “Warzone Reddit Outcry: Anti-Cheat Failures Fuel Frustration Among Players,” https://www.zleague.gg/theportal/warzo [10] S. Yeung, J. Lui, J. Liu, and J. Yan, “Detecting cheaters for multiplayer ne-reddit-outcry-anti-cheat-failures-fuel-frustration-among-players/, games: theory, design and implementation,” in CCNC 2006. 2006 3rd April 2024, Accessed: 2024-04-24. IEEE Consumer Communications and Networking Conference, 2006., [33] R. K. RIGNEY, “The gamers do not understand anti-cheat,” https://ww vol. 2. Las Vegas, NV, USA: IEEE, 2006, pp. 1178–1182. w.pushtotalk.gg/p/the-gamers-do-not-understand-anti-cheat, Febuary [11] S.-Y. Yu, N. Hammerla, J. Yan, and P. Andras, “A statistical aimbot 2024, Accessed: 2024-04-24. detection method for online fps games,” in The 2012 International Joint [34] B. Toulas, “Apex Legends players worried about RCE ﬂaw after ALGS Conference on Neural Networks (IJCNN). Brisbane, QLD, Australia: hacks,” https://www.bleepingcomputer.com/news/security/apex-leg IEEE, 2012, pp. 1–8. ends-players-worried-about-rce-flaw-after-algs-hacks/, March 2024, [12] H. Alayed, F. Frangoudes, and C. Neuman, “Behavioral-based cheat- Accessed: 2024-04-08. ing detection in online ﬁrst person shooters using machine learning [35] R. G. Inc., “What is vanguard?” https://support-valorant.riotgames.co techniques,” in 2013 IEEE Conference on Computational Inteligence m/hc/en-us/articles/360046160933-What-is-Vanguard-, Jun 2022. in Games (CIG). Niagara Falls, ON,",
+        "citation_id": "B7"
+      },
+      {
+        "rank": 8,
+        "source_ref": "Paper B, Section C. Replay System and Replay File, pp. 3–4",
+        "section": "C. Replay System and Replay File",
+        "page_start": 3,
+        "page_end": 4,
+        "distance": 0.35789430141448975,
+        "similarity": 0.6421056985855103,
+        "text": "such as aim and shot, positioning and movement, and the Annotation MVIN 4. Archiving and Data UpdatesDemo in-game economy management and props utilization. These Cheater DB Demo Temporal Data Structured Data HAWK’s Detection Result Demo behaviors can provide temporal insights into the legitimacy of Normal Player DB Demo a player’s gameplay. Fig. 1: Cyclical workﬂow of HAWK. IEEE TRANSACTIONS ON INFORMATION FORENSICS AND SECURITY, VOL. X, NO. Y, NOVEMBER 2025 4 IV. HAWK’S FEATURE DESIGN 1.0 Player Cheater The feature design is one of our contributions. This section 0.8 introduces the construction of structured features, temporal Value 0.6features, and the classiﬁcation of sense and performance features. These features are selected among hundreds of our designed naive features and intended to be comprehensive 0.4 Normalized representations of the three aspects of human identiﬁcation 0.2 of cheating in Section III-A to overcome the challenge of the potentially biased classiﬁcations brought by the monospeciﬁc 0.0 features in the prior works mentioned in Section I. akpr precis fbp chp fhp drt-avg otp rat-avg ajt-avg opi shp ajt-var Structured Features A. Structured Features Fig. 2: Box plots of comparative visualization between honest players and cheaters on top-12 structured features under the Structured features are single-value data calculated with Mann-Whitney U test with distinction descending order. well-designed algorithms to represent integrated in-game behavioral information per match",
+        "citation_id": "B8"
+      }
+    ]
+  }
+}

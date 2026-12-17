@@ -15,3 +15,9 @@ sources/pdfs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Assignment 2 local vector database and derived indexes
+vector_store/
+
+# Local test artifacts
+.pytest_cache/

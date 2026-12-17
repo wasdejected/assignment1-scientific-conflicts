@@ -1,0 +1,107 @@
+{
+  "pair_short": "pair3",
+  "pair_id": "asadi-pair3",
+  "domain": "software engineering / developer productivity / generative AI",
+  "research_question": "Does access to generative-AI coding assistance improve or reduce software developer productivity in real development work?",
+  "chunking_method": "section_aware",
+  "top_k_per_paper": 4,
+  "retrieval_profile": "generic",
+  "retrieval_queries": {
+    "A": "Research question: Does access to generative-AI coding assistance improve or reduce software developer productivity in real development work?\nPaper: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions.",
+    "B": "Research question: Does access to generative-AI coding assistance improve or reduce software developer productivity in real development work?\nPaper: The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers\nFind the paper's relevant research design, methods, dataset or participants, experimental conditions, evaluation procedure, quantitative results, metrics, definitions of outcomes, limitations, and discussion bearing on this question. Prioritize passages that explain what was tested, how it was measured, and under which conditions."
+  },
+  "passages": {
+    "A": [
+      {
+        "rank": 1,
+        "source_ref": "Paper A, Section 1 Introduction, pp. 1–2",
+        "section": "1 Introduction",
+        "page_start": 1,
+        "page_end": 2,
+        "distance": 0.24734294414520264,
+        "similarity": 0.7526570558547974,
+        "text": "systems can affect these outcomes without productivity actually increasing—for example, code can be more verbose but functionally equivalent, and tasks can be broken up into multiple smaller tasks without the total amount of work changing—making it challenging to interpret these results. *Equal contribution. Correspondence to {nate, joel}@metr.org Figure 1: Experts and study participants (experienced open-source contributors) substantially overestimate how much AI assistance will speed up developers—tasks take 19% more time when study participants can use AI tools like Cursor Pro. See Appendix D for detail on speedup percentage and confidence interval methodology. To directly measure the impact of AI tools on developer productivity, we conduct a randomized controlled trial by having 16 developers complete 246 tasks (2.0 hours on average) on well-known open-source repositories (23,000 stars on average) they regularly contribute to. Each task is randomly assigned to allow or disallow AI usage, and we measure how long it takes developers to complete tasks in each condition1. Developers, who typically have tens to hundreds of hours of prior experience using LLMs2, use AI tools considered state-of-the-art during February–June 2025 (primarily Cursor Pro with Claude 3.5/3.7 Sonnet). We collect screen recordings as they work, providing a rich data source for analysis. Before tasks are randomized, developers forecast that allowing AI will reduce completion time by 24%. After study participation, developers estimate",
+        "citation_id": "A1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper A, Section 1.1 Background, pp. 3–4",
+        "section": "1.1 Background",
+        "page_start": 3,
+        "page_end": 4,
+        "distance": 0.26001816987991333,
+        "similarity": 0.7399818301200867,
+        "text": "tools benefits less experienced workers more, compressing performance distributions [22; 23; 10; 24]. These heterogeneous effects motivate our focus on highly skilled open-source developers, as there has been relatively less research in this setting. Mixed speedup results in other domains Some literature measures the impact of frontier AI systems in settings other than software development, for example, for CBRN uplift risk assessment, finding mixed results with recent AI systems [25; 26; 27; 28]. Other research finds substantial productivity increases in non-software domains [22; 23]. Understanding AI’s economic impact Finally, some literature tries to predict how AI capability advances might a) affect the rate of AI progress (e.g. if AI systems can substitute for human AI 3See Appendix F for a primer on open-source development terminology. Figure 2: Our experimental design. Tasks (referred to as issues) are defined before treatment assignment, screen recordings let us verify compliance (and provide a rich source of data for analysis), and forecasts from experts and developers help us measure the gap between expectations and observed results. R&D labor), or b) broadly impact the economy. Leibowich et al. [29] interview AI researchers about how full automation of AI R&D might alter the pace of advancement, several papers explore the possibility of explosive economic growth via large-scale AI labor substitution [30; 31; 32], and the economics literature",
+        "citation_id": "A2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper A, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.2662129998207098,
+        "similarity": 0.7337870001792902,
+        "text": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity Joel Becker∗, Nate Rush∗, Beth Barnes, David Rein Model Evaluation & Threat Research (METR) Abstract2025 Despite widespread adoption, the impact of AI tools on software development in the wild remains understudied. We conduct a randomized controlled trial (RCT)Jul to understand how AI tools at the February–June 2025 frontier affect the produc25 tivityexperienceof experiencedcomplete 246open-sourcetasks in developers.mature projects16 developerson which theywithhavemoderatean aver-AI age of 5 years of prior experience. Each task is randomly assigned to allow or disallow usage of early-2025 AI tools. When AI tools are allowed, developers primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet. Before starting tasks, developers forecast that allowing AI will reduce completion time by 24%. After completing the study, developers estimate that allowing AI[cs.AI] reduced completion time by 20%. Surprisingly, we find that allowing AI actually increases completion time by 19%—AI tooling slowed developers down. This slowdown also contradicts predictions from experts in economics (39% shorter) and ML (38% shorter). To understand this result, we collect and evaluate evidence for 21 properties of our setting that a priori could contribute to the observed slowdown effect—for example, the size and quality standards of projects, or prior developer experience with AI tooling. Although the influence of experimental artifacts cannot be entirely ruled",
+        "citation_id": "A3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper A, Section 4 Discussion, pp. 10–11",
+        "section": "4 Discussion",
+        "page_start": 10,
+        "page_end": 11,
+        "distance": 0.27177464962005615,
+        "similarity": 0.7282253503799438,
+        "text": "4 Discussion We provide evidence that recent AI systems slow down experienced open-source developers with moderate AI experience completing real issues on large, popular repositories they are highly familiar with. This observed slowdown serves as some evidence that AI capabilities in the wild may be lower than results on commonly used benchmarks may suggest. Furthermore, we show that both experts and developers drastically overestimate the usefulness of AI on developer productivity, even after they have spent many hours using the tools. This underscores Factors likely to contribute to slowdown Factor Type Relevant Observations Over-optimism about AI usefulness Ý • Developers forecast AI will decrease implementation time by 24% (C.1.1) • Developers post hoc estimate AI decreased implementation time by 20% High developer familiarity with reposito- • Developers slowed down more on issues they are more familiar with ries (C.1.2) • Developers report that their experience makes it difficult for AI to help them • Developers average 5 years experience and 1,500 commits on repositories Large and complex repositories (C.1.3) Æ • Developers report AI performs worse in large and complex environments • Repositories average 10 years old with >1,100,000 lines of code Low AI reliability (C.1.4) Æ • Developers accept <44% of AI generations • Majority report making major changes to clean up AI code • 9% of time spent reviewing/cleaning",
+        "citation_id": "A4"
+      }
+    ],
+    "B": [
+      {
+        "rank": 1,
+        "source_ref": "Paper B, Section Unsectioned text, p. 1",
+        "section": "Unsectioned text",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.14607954025268555,
+        "similarity": 0.8539204597473145,
+        "text": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers* Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz June 2025",
+        "citation_id": "B1"
+      },
+      {
+        "rank": 2,
+        "source_ref": "Paper B, Section Abstract, p. 1",
+        "section": "Abstract",
+        "page_start": 1,
+        "page_end": 1,
+        "distance": 0.24465417861938477,
+        "similarity": 0.7553458213806152,
+        "text": "Abstract This study evaluates the effect of generative AI on software developer productivity via randomized controlled trials at Microsoft, Accenture, and an anonymous Fortune 100 company. These field experiments, run by the companies as part of their ordinary course of business, provided a random subset of developers with access to an AI-based coding assistant suggesting intelligent code completions. Though each experiment is noisy, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool. Notably, less experienced developers had higher adoption rates and greater productivity gains. *Cui: Princeton. Demirer: MIT. Jaffe: Microsoft. Musolff: The Wharton School of the University of Pennsylvania. Peng: Microsoft. Salz: MIT. This RCT was post-registered as AEARCTR-0014530 (Peng 2024). We are grateful to Avi Goldfarb, Shane Greenstein, Anton Korinek, Ethan Mollick, and Daniel Rock, as well as the participants of the IIOC2024 conference, ASSA2025 conference, and the AI, Cognition, and the Economy Workshop. Thanks also for data help from employees at Microsoft, GitHub, and Accenture: Phillip Coppney, Wen Du, Ya Gao, Lizzie Redford, Ryan J. Salva, Daniel A. Schocke, Amanda Silver, An-Jen Tai, Dan Tetrick, Jeff Wilcox. Mert Demirer and Tobias Salz thank the MIT GenAI initiative for funding.",
+        "citation_id": "B2"
+      },
+      {
+        "rank": 3,
+        "source_ref": "Paper B, Section 6 Conclusion, pp. 19–20",
+        "section": "6 Conclusion",
+        "page_start": 19,
+        "page_end": 20,
+        "distance": 0.24621117115020752,
+        "similarity": 0.753788828849762,
+        "text": "6 Conclusion To summarize, we find that usage of a generative AI code suggestion tool increases software developer productivity by 26.08% (SE: 10.3%). We note that this estimate is substantially smaller than the 58% decrease Peng et al. (2023) find for the time to complete a software engineering task in the lab. It is perhaps unsurprising that the effect of AI assistance is smaller in real-world settings than in the lab, as some coding tasks may be less amenable to Copilot’s assistance. Moreover, since coding is only one part of a developer’s responsibilities, the time saved on coding may not fully translate into additional coding output. Our estimate is based on observing, partly over multiple years, the output of almost five thousand software developers at three different companies as part of their regular job, which strongly supports its external validity.",
+        "citation_id": "B3"
+      },
+      {
+        "rank": 4,
+        "source_ref": "Paper B, Section 1 Introduction, pp. 2–3",
+        "section": "1 Introduction",
+        "page_start": 2,
+        "page_end": 3,
+        "distance": 0.25503015518188477,
+        "similarity": 0.7449698448181152,
+        "text": "of times code was compiled. A central question is whether AI offers greater benefits to low-productivity or high-productivity workers. Prior research finds that when workers perform similar tasks, generative AI tends to benefit lower-ability or less-experienced workers more (e.g., Brynjolfsson, Li, and Raymond 2025; Noy and Zhang 2023), though some studies suggest that the most productive workers benefit the most (Otis et al. 2024). Consistent with",
+        "citation_id": "B4"
+      }
+    ]
+  }
+}

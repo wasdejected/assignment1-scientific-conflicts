@@ -1,0 +1,40 @@
+{
+  "conflicting_claim": "Paper A evaluates a transformer-based cheat detection model using gameplay data from Counter-Strike 2, while Paper B proposes the HAWK server‑side framework for cheat detection in Counter‑Strike: Global Offensive, focusing on different features and deployment contexts",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A presents AntiCheatPT, a transformer model trained on a publicly released CS2 dataset of 795 matches achieving 89.17% accuracy and 93.36% AUC on an unaugmented test set [Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1]. Paper B introduces HAWK, a server‑side anti‑cheat system designed for CS:GO that leverages structured and temporal features and reports high detection recall and acceptable accuracy on large real‑world datasets [Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2]. Because the two studies target different games (CS2 vs. CS:GO), employ distinct data collection pipelines, and propose separate deployment architectures, their scopes do not directly overlap, leading to a definition‑scope mismatch [Paper A, Section Unsectioned text, p. 1] [Paper B, Section Unsectioned text, p. 1].",
+  "pair_short": "pair1",
+  "pair_id": "asadi-pair1",
+  "chunking_method": "fixed",
+  "top_k_per_paper": 4,
+  "model_id": "openai/gpt-oss-120b",
+  "citation_validation": {
+    "passed": true,
+    "available_citation_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "citation_id_to_source_reference": {
+      "A1": "Paper A, Section Unsectioned text, p. 1",
+      "A2": "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "A3": "Paper A, Section V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+      "A4": "Paper A, Section Multiple sections: REFERENCES | V. CONCLUSION Kotov, David Balderston, Hin Wong, Igor Shastin, Jouderian Nobre, p. 4",
+      "B1": "Paper B, Section Unsectioned text, p. 1",
+      "B2": "Paper B, Section Multiple sections: Unsectioned text | I. INTRODUCTION, p. 1",
+      "B3": "Paper B, Section C. Replay System and Replay File, p. 3",
+      "B4": "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2"
+    },
+    "citations_in_explanation": [
+      "Paper A, Section Multiple sections: Unsectioned text | A. Data collection, p. 1",
+      "Paper B, Section Multiple sections: I. INTRODUCTION | II. BACKGROUND | A. Server-Side and Client-Side Anti-Cheat, p. 2",
+      "Paper A, Section Unsectioned text, p. 1",
+      "Paper B, Section Unsectioned text, p. 1"
+    ],
+    "note": "Citation IDs were validated and expanded deterministically to source references; semantic support still requires hand review."
+  }
+}
